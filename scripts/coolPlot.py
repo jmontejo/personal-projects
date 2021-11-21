@@ -43,15 +43,11 @@ def mycolor(h,dummy):
 def mymarker(h):
     return h+20
 
-class coolPlot(object):
-
-    def __init__(self, name, histolist, titlelist=None, ref=0,canvas=None,normalized=False,folder="plots/mine/",binning=None,yields=False, rebin=0,log=False,rangex=None,yrange=None,yrangeratio=[0.45,1.55],plotratio=True,formats=("png",), legendTitle=None, sideline=0, additionals=[], delete=False, sbratio=False,ratiofunction="", legendcoord=( 0.6,0.6,0.9,0.9), separation=False, overflow=True, statuncertainty=False, forcehistoption=False, doMarkers=False, xtitle=None, dummyRef=None, noLegend=False):
+def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False,folder="plots/mine/",binning=None,yields=False, rebin=0,log=False,rangex=None,yrange=None,yrangeratio=[0.45,1.55],plotratio=True,formats=("pdf",), legendTitle=None, sideline=0, additionals=[], delete=False, sbratio=False,ratiofunction="", legendcoord=( 0.6,0.6,0.9,0.9), separation=False, overflow=True, statuncertainty=False, forcehistoption=False, doMarkers=False, xtitle=None, dummyRef=None, noLegend=False ):
         '''
             dummyRef is used when plotting non-histogram objects such as TEfficiency. Use the dummyRef to get a histogram-like object to draw and then not display it
         '''
 
-
-        self.separation = []
         todel = []
         if not canvas:
             canvas =    root.TCanvas(name,name, 800, 800 )
@@ -132,9 +128,10 @@ class coolPlot(object):
         legend.SetTextFont(42)
         legend.SetFillStyle(0)
         legend.SetLineColor(0)
+        legend.SetTextFont(42)
         legend.SetBorderSize(0)
         legend.SetShadowColor(0)
-        if yields :
+        if yields or separation:
                 legend.SetNColumns(2)
                 legend.SetTextAlign(32)
                 legend.SetColumnSeparation(-0.1)
@@ -156,6 +153,7 @@ class coolPlot(object):
             histo.Draw(same)
             if xtitle and h==0:
                 histo.GetXaxis().SetTitle(xtitle)
+                histo.GetXaxis().SetTitleOffset(1.3)
             if not yrange: hmax = max(hmax, histo.GetMaximum())
             if ratiofunction:
                 histo.GetFunction(ratiofunction).SetLineColor(mycolor(h,dummyRef))
@@ -172,7 +170,11 @@ class coolPlot(object):
             if h==0 and yrange:
                 histo.GetYaxis().SetRangeUser(yrange[0],yrange[1])
             if separation:
-                self.separation.append(getSeparation(histo, copylist[0]))
+                if h==0:
+                    legend.AddEntry(root.NULL, " ", "")
+                else:
+                    sep = getSeparation(histo, copylist[0])
+                    legend.AddEntry(root.NULL, "%.3f" % sep, "")
             #hcum = histo.GetCumulative()
             #print(name, h, histo.GetName())
             #for b in range(1,hcum.GetNbinsX()+1):
