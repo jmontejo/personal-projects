@@ -12,8 +12,9 @@
 \renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}
 \makeatother
 
+\usepackage{enumitem}
 % adjust the page margins
-\usepackage[scale=0.765]{geometry}
+\usepackage[scale=0.78]{geometry}
 \setlength{\hintscolumnwidth}{2.04cm}                % if you want to change the width of the column with the dates
 %\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
 
@@ -61,11 +62,13 @@
 
 \newif\ifAddReferences  %% References
 \newif\ifAddStatement  %% Statement of research interest
+\newif\ifDoShort  %% 1-page text
 \newif\ifAddTeaching  %% Teaching statement
 \newif\ifAddInternalTalks  %% References
 \newif\ifAddTalks  %% References
 \AddReferencesfalse
 \AddStatementfalse
+\DoShorttrue
 \AddTeachingfalse
 \AddInternalTalksfalse
 \AddTalkstrue
@@ -119,28 +122,33 @@
 \newline{}Trigger menu and performance coordinator. 
 \newline{}Member of Physics Coordination group.
 \newline{}Member and Scientific Secretary of the Trigger Coordination Group.
-\newline{}Supervisor of two CERN fellows.}{}
-%FIXME Reviewer for EPJC and polish grants
+\newline{}Referee for European Physics Journal C (EPJC).
+}{}
 \cventry{2015 - 2017}{CERN Fellow}{}{}{\newline{}SUSY third-generation subgroup convener.}{}
-\cventry{2012 - 2015}{Ph.D.,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{\newline{}
+\cventry{2011 - 2015}{Ph.D.,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{\newline{}
 UAB physics thesis award.\newline{}ATLAS thesis award.\newline{}Springer thesis award.}{}
-\cventry{2011 - 2012}{M.Sc. in High-Energy Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{}{}
-\cventry{2005 - 2011}{B.Sc. in Computer Science,}{Universidad de Salamanca,}{Spain.}{\newline{}
+\cventry{2010 - 2011}{M.Sc. in High-Energy Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{}{}
+\cventry{2004 - 2010}{B.Sc. in Computer Science,}{Universidad de Salamanca,}{Spain.}{\newline{}
 Extraordinary Graduation Award.}{}
-\cventry{2005 - 2010}{B.Sc. in Physics,}{Universidad de Salamanca,}{Spain.}{\newline{}Extraordinary Graduation Award.\newline{}National Award for Excellence in Academic Performance.}{}{}
+\cventry{2004 - 2010}{B.Sc. in Physics,}{Universidad de Salamanca,}{Spain.}{\newline{}Extraordinary Graduation Award.\newline{}National Award for Excellence in Academic Performance.}{}{}
 
 \section{Outreach and mentoring}
 %FIXME Romanian summer school
+\cvitem{}{Supervisor of two CERN fellows.}
 \cvitem{}{Discussion leader at the 2021 CERN-Fermilab Hadron Collider Physics Summer School.}
 \cvitem{}{Beamline for schools (B4LS) 2020, assistant and analysis support.}
 \cvitem{}{International masterclass 2016--2018, moderator and virtual visits.}
 %\cvitem{}{World of work 2018, host and supervisor.}
-\cvitem{}{Supervisor of three summer students, 2016--2019}
+\cvitem{}{Supervisor of three summer students, 2016--2019.}
 \cvitem{}{ATLAS guide since 2015.}
 
 
 \clearpage
 \section{Research Experience}
+\ifDoShort
+\setlist[itemize]{leftmargin=0.3cm, itemsep=0cm, itemindent=0cm, labelwidth=0cm, font=\normalfont}
+\input{cv_text_summary}
+\else
 
 %%%%%%%%%%%%%%%% ttH(bb)
 \cvitem{{Run~1: t\=tH(b\=b)}}{
@@ -343,6 +351,9 @@ ATLAS detector performance in 2011: calorimeters. \newline
 \section{List of publications}
 \bibliographystyle{atlasnote_modified}
 \bibliography{cv}
+
+\fi %end not do short
+
 \end{document}
 
 

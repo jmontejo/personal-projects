@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+
+\usepackage{fontawesome}
+
+%\usepackage[scale=0.78]{geometry} 
+\usepackage[scale=0.81]{geometry}
+
+\setlength{\hintscolumnwidth}{2.04cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+\usepackage{tikzpagenodes}
+
+\AtBeginDocument{\hypersetup{colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue}}
+\AtBeginDocument{\renewcommand\refname{~}}
+
+\name{Dr.}{Javier Montejo Berlingen}
+\title{Data scientist and PhD in physics} 
+%\social[linkedin]{john.doe}
+%\social[twitter]{jdoe}
+%\social[github]{jdoe}
+%\photo[100pt][0pt]{Javi_foto_curriculum_gimp_crop}
+\nopagenumbers{}
+
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north east)}]
+\node[anchor=north east,xshift=-2cm,yshift=-2.0cm]{\includegraphics[width=4cm]{Javi_foto_curriculum_gimp_crop}};
+\end{tikzpicture}
+
+\vspace*{-12mm}
+\emptysection{}
+%\section{Personal Information}
+%\cvline{Nationality}{Spanish, German (lo quito?)}
+\cvline{Email}{jmontejo@cern.ch}
+\cvline{Phone}{+41 786314562}
+\cvline{Social}{\faGithub~\href{https://github.com/jmontejo}{github} , \faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin}  }
+
+
+
+\vspace*{8mm}
+
+As a Ph.D. in High-Energy Physics, I boosted my statistical and analytical skills, succeeding in the statistical analysis of $\sim$30 PB of data, looking for new particles which would explain the structure of the Universe. I developed precise models that allowed significant hypothesis testing and extraction of signals with a signal-to-noise ratio below 1:6000.
+
+\section{Skills and achievements}
+\begin{itemize}
+\item Developed fully new machine-learning techniques that enabled for the first time searches for new particles that were not possible to test before at the large hadron collider. These techniques have been since widely adopted by other experiments.
+\item Member of the Higgs team at the ATLAS collaboration, who discovered the Higgs boson particle, whose theoretical prediction was awarded with the 2013 physics Nobel prize.
+\item Coordinator of five groups with up to hundred members, including inter-experiment working groups.
+%,  I defined the priorities and steered the activities of the groups, which included about 12 analyses and 80 analysers each. 
+Accomplished all the groups' objectives without any possibility to resort to punitive measures.
+\item Designed and defined the criteria for online data-taking, therefore deciding which collision events will be recorded into the next $\sim$50 PB of data. Successfully argued for a 60\% higher rate of data storage based on the benefits for the physics programme.
+\item Initiated multiple high-profile projects and analyses which were joined by up to 40 analysers.
+%\item Published 16 papers in high-impact journals over 10 years, while the collaboration average is less than 1 paper per year. Including 4 papers during 2015-2016 when a rapid increase in available data demanded a high efficiency to seize the opportunity of new discoveries.
+\item Improved the detector resolution by 20\% introducing corrections for unaccounted detector effects.
+
+\end{itemize}
+
+
+\section{Working experience and education}
+\cventry{2017 - today}{CERN Staff Physicist}{}{}{
+\newline{}{Python, Bash, C++, Jira, ROOT, Gitlab, distributed computing in the LHC grid.}
+%\newline{}Member of the Physics Coordination group, the most important body in ATLAS concerning all topics related to the physics research programme.
+%\newline{}Member and Scientific Secretary of the Trigger Coordination Group.
+}{}
+\cventry{2015 - 2017}{CERN Fellowship}{}{}{}{}
+%\section{Education}
+\cventry{2011 - 2015}{Ph.D. "Cum Laude" in Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{\newline{}
+Received the ATLAS, Springer and UAB thesis awards.}{}
+\cventry{2010 - 2011}{M.Sc. in High-Energy Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{}{}
+\cventry{2004 - 2010}{B.Sc. in Computer Science,}{Universidad de Salamanca,}{Spain.}{}{}
+\cventry{2004 - 2010}{B.Sc. in Physics,}{Universidad de Salamanca,}{Spain.}{}{}{}
+
+\section{Languagues}
+Spanish (mother tongue), English (C2), German (C1), French (B1)
+
+
+\end{document}
