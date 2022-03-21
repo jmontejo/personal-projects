@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #Open python in interactive session, import ROOT and open optional file
 
-python -i -c "
+python2.7 -i -c "
 print 'import ROOT, sys, os'
 import ROOT, sys, os
 if len(sys.argv)>1:

@@ -1,3 +1,4 @@
+import sys
 import pyhf
 pyhf.set_backend("numpy")
 import math
@@ -14,3 +15,6 @@ def significance(sig, bkg, bkgunc):
     fixed_params = model.config.suggested_fixed()
     q0 = pyhf.infer.test_statistics.q0(test_mu, data, model, init_pars, par_bounds, fixed_params)
     return math.sqrt(q0)
+
+if __name__ == "__main__":
+    print(significance([float(sys.argv[1])],[float(sys.argv[2])],[float(sys.argv[3])]))

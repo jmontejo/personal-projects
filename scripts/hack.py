@@ -72,12 +72,12 @@ def dehack_file(file):
     isdiff = os.system("diff "+file+" "+bak)
     if isdiff!=0:
       try: 
-        input = ""
-        while input!="y" and input!="n":
-          input = input("Differences with respect to the original file, restore the original? y/n, v to vimdiff, ctrl+c to cancel: ")
-          if input == "v": 
+        userinput = ""
+        while userinput!="y" and userinput!="n":
+          userinput = input("Differences with respect to the original file, restore the original? y/n, v to vimdiff, ctrl+c to cancel: ")
+          if userinput == "v": 
             os.system("vimdiff "+bak+" "+file)
-        if input == "y": os.system("cp -f "+bak+" "+file)
+        if userinput == "y": os.system("cp -f "+bak+" "+file)
         os.remove(bak)
       except KeyboardInterrupt:
         print("")
@@ -129,7 +129,7 @@ def check_vim(file):
     msg = hack_msg(file)
     if os.path.exists(msg):
       os.system("cat "+msg)
-    input("")
+    userinput("")
   
 # ---- check make
 def check_make(makeclean):
@@ -155,7 +155,7 @@ def check_make(makeclean):
       if os.path.exists(msg):
         os.system("cat "+msg)
     if not makeclean:
-      input("")
+      userinput("")
   return 0
   
 

@@ -200,7 +200,7 @@ class coolPlot(object):
         if additionals: 
             toppad.cd()
             for x in additionals:
-                x.Draw("same")
+                x.Draw()
             
             
         if plotratio:
