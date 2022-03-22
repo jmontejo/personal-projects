@@ -67,7 +67,7 @@ esac
 export SVNROOT=svn+ssh://svn.cern.ch/reps/atlasoff
 export SVN_EDITOR=/usr/bin/vim
 export EDITOR=/usr/bin/vim
-export PATH=$PATH:$HOME/bin:.
+export PATH=$PATH:$HOME/bin:$MYGIT/scripts:.
 export PYTHONPATH=$PYTHONPATH:$MYGIT/scripts
 export GZIP=-9
 
