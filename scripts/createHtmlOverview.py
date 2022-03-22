@@ -135,8 +135,8 @@ class Directory:
                     imgFiles.append(file)
         return imgFiles
     def findLinkFiles(self):
-        "find the txt files in this directory"
-        txtExtensions = [".pdf"]
+        "find the files in this directory"
+        txtExtensions = [".pdf",".xlsx"]
         txtFiles = []
         files = os.listdir(self.getBasePath())
 	files.sort()
