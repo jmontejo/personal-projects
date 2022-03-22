@@ -20,6 +20,7 @@ def parse_args():
     
     args = parser.parse_args()
     logging.basicConfig(level=args.log)
+    return args
 
 if __name__ == "__main__":
     main()
