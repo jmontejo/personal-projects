@@ -1,8 +1,39 @@
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+
+% adjust the page margins
+\usepackage[scale=0.75]{geometry}
+\setlength{\hintscolumnwidth}{0.0cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+\usepackage{color}
+\usepackage{bm}
+\usepackage{amstext}
+
+\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+
+% personal data
+\name{Javier}{Montejo Berlingen}
+\phone[fixed]{+41~786314562}
+\email{jmontejo@cern.ch}                               % optional, remove / comment the line if not wanted
+
+\usepackage{multibib}
+\newcites{article,confnote,proceedings}{{Articles},{Conference Notes},{Proceedings}}
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+
 \section{Teaching statement}
 
 %%%%%%%%% Teaching in broad sense, I like teaching
 \cvitem{}{
-Teaching in its broadest sense is an integral part of my daily commitments as a leading researcher in the ATLAS collaboration, and an incredibly satisfactory one. 
+Teaching, in its broadest sense, is an integral part of my daily commitments as a leading researcher in the ATLAS collaboration, and an incredibly satisfactory one. 
 During my career I have had the privilege to attract and supervise some outstanding students, post-docs, and fellows. The engagement and creativity of young scientists in my analysis teams has clearly been one of the pillars leading to strong and innovative results.
 Besides the rewarding outcome of seeing students mature into colleagues, I also enjoy the process and the teaching-learning dynamic of challenging and being challenged. 
 One of my main goals is always to enable my students and foster their self-efficacy and problem-solving skills.
@@ -69,6 +100,8 @@ Therefore, while teaching I always take responsibility for making sure that the 
 In summary, I am eager to become an inspiring lecturer who delivers research-oriented education effectively, and helps students mature into thinking critically and working independently. 
 %My past experience and observations have lead me to recognise the importance of the teacher's active involvement in making sure the commnunication is successful, and adapting the message, tools and methods accordingly if needed.
 My past experience and observations lead me to adhere to a principle of clarity which demands that my lectures, expectations of students, and educational
-goals for them be as clear as possible in the interest of maximizing their educations. And I recognize the importance of the teacher's active involvement in making sure the communication is successful, and adapting the message, tools and  methods accordingly if needed.
+goals for them be as clear as possible in the interest of maximising their educations. And I recognise the importance of the teacher's active involvement in making sure the communication is successful, and adapting the message, tools and  methods accordingly if needed.
 My main teaching goal is to create an effective learning environment that will help student acquire both problem solving skills and a deep conceptual understanding of the subject. 
 }
+
+\end{document}

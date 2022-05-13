@@ -8,11 +8,12 @@
 
 
 \usepackage{fontawesome}
+\usepackage{multicol}
 
 %\usepackage[scale=0.78]{geometry} 
-\usepackage[scale=0.81]{geometry}
+\usepackage[scale=0.81, top=2cm, bottom=2cm]{geometry}
 
-\setlength{\hintscolumnwidth}{2.04cm}                % if you want to change the width of the column with the dates
+\setlength{\hintscolumnwidth}{2.04cm}    %RESET BELOW            % if you want to change the width of the column with the dates
 %\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
 \newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
 \usepackage{tikzpagenodes}
@@ -21,7 +22,7 @@
 \AtBeginDocument{\renewcommand\refname{~}}
 
 \name{Dr.}{Javier Montejo Berlingen}
-\title{Data scientist and PhD in physics} 
+\title{Data scientist and PhD in Physics} 
 %\social[linkedin]{john.doe}
 %\social[twitter]{jdoe}
 %\social[github]{jdoe}
@@ -33,54 +34,78 @@
 \makecvtitle
 
 \begin{tikzpicture}[remember picture,overlay,shift={(current page.north east)}]
-\node[anchor=north east,xshift=-2cm,yshift=-2.0cm]{\includegraphics[width=4cm]{Javi_foto_curriculum_gimp_crop}};
+\node[anchor=north east,xshift=-2cm,yshift=-1.5cm]{\includegraphics[width=4cm]{Javi_foto_curriculum_gimp_crop}};
 \end{tikzpicture}
 
 \vspace*{-12mm}
 \emptysection{}
-%\section{Personal Information}
-%\cvline{Nationality}{Spanish, German (lo quito?)}
-\cvline{Email}{jmontejo@cern.ch}
-\cvline{Phone}{+41 786314562}
-\cvline{Social}{\faGithub~\href{https://github.com/jmontejo}{github} , \faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin}  }
 
+\setlength{\hintscolumnwidth}{0.5cm} 
+\cvline{}{jmontejo@cern.ch}
+\cvline{}{+41 786314562}
+\cvline{}{\faGithub~\href{https://github.com/jmontejo}{github} , \faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin}  }
+\setlength{\hintscolumnwidth}{2.04cm} 
 
 
 \vspace*{8mm}
 
-As a Ph.D. in High-Energy Physics, I boosted my statistical and analytical skills, succeeding in the statistical analysis of $\sim$30 PB of data, looking for new particles which would explain the structure of the Universe. I developed precise models that allowed significant hypothesis testing and extraction of signals with a signal-to-noise ratio below 1:6000.
+Data scientist with a Ph.D. in high-energy physics and B.Sc. in computer science,  with 11 years of experience performing statistical analysis and modelling of $\sim$30 PB of data at CERN. Specialised in developing new machine-learning models to allow significant hypothesis testing and extraction of signals with extremely low signal-to-noise ratio. 
 
-\section{Skills and achievements}
+\section{Achievements}
 \begin{itemize}
-\item Developed fully new machine-learning techniques that enabled for the first time searches for new particles that were not possible to test before at the large hadron collider. These techniques have been since widely adopted by other experiments.
-\item Member of the Higgs team at the ATLAS collaboration, who discovered the Higgs boson particle, whose theoretical prediction was awarded with the 2013 physics Nobel prize.
+\item Developed fully new machine-learning techniques that enabled for the first time specific searches for new particles. These techniques have been since widely adopted by other experiments.
 \item Coordinator of five groups with up to hundred members, including inter-experiment working groups.
 %,  I defined the priorities and steered the activities of the groups, which included about 12 analyses and 80 analysers each. 
 Accomplished all the groups' objectives without any possibility to resort to punitive measures.
-\item Designed and defined the criteria for online data-taking, therefore deciding which collision events will be recorded into the next $\sim$50 PB of data. Successfully argued for a 60\% higher rate of data storage based on the benefits for the physics programme.
-\item Initiated multiple high-profile projects and analyses which were joined by up to 40 analysers.
+\item Designed and defined the criteria for online data-taking, therefore deciding which collision events will be recorded into the next $\sim$50 PB of data. 
+%Successfully argued for a 60\% higher rate of data storage based on the benefits for the physics programme.
+Optimised the data stream processing and filtering for large-scale applications.
+\item Initiated and led multiple high-profile projects and analyses which were joined by up to 40 analysers.
 %\item Published 16 papers in high-impact journals over 10 years, while the collaboration average is less than 1 paper per year. Including 4 papers during 2015-2016 when a rapid increase in available data demanded a high efficiency to seize the opportunity of new discoveries.
 \item Improved the detector resolution by 20\% introducing corrections for unaccounted detector effects.
 
 \end{itemize}
 
+\section{Skill and knowledge}
+    \begin{multicols}{2}
+    \begin{itemize}
+        \item \textbf{Technical}: Python, Bash, C++, Jira, ROOT, Git, Mathematica, distributed computing.
+        \item  \textbf{Machine learning}: Multivariate techniques used for pdf estimation and signal discrimination.
+        \item  \textbf{Programming}: Software development for data taking and data analysis.
+        \item  \textbf{Statistics}: Frequentist and bayesian. Physics modelling and hypothesis testing.
+    \end{itemize}
+    \end{multicols}
+%\cvlistdoubleitem{
+%}{Data science: More than seven years working as data scientist at CERN.
+%}
+%\cvlistdoubleitem{
+%Machine learning: Multivariate techniques used for particle identification and signal discrimination
+%}{
+%Programming: Software development for data taking and data analysis.
+%}
+%\cvlistdoubleitem{
+%Statistics: Frequentist and bayesian. Physics modeling and hypothesis testing.
+%}{}
 
 \section{Working experience and education}
 \cventry{2017 - today}{CERN Staff Physicist}{}{}{
-\newline{}{Python, Bash, C++, Jira, ROOT, Gitlab, distributed computing in the LHC grid.}
+\newline{}Multiple management and coordination roles with an increasing level of responsibility and leadership, steering the activities of large research groups in an international environment.
 %\newline{}Member of the Physics Coordination group, the most important body in ATLAS concerning all topics related to the physics research programme.
 %\newline{}Member and Scientific Secretary of the Trigger Coordination Group.
 }{}
-\cventry{2015 - 2017}{CERN Fellowship}{}{}{}{}
+\cventry{2015 - 2017}{CERN Fellowship}{}{}{
+\newline{}Member of the Higgs team at the ATLAS collaboration, who discovered the Higgs boson particle, whose theoretical prediction was awarded with the 2013 physics Nobel prize.
+}{}
 %\section{Education}
 \cventry{2011 - 2015}{Ph.D. "Cum Laude" in Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{\newline{}
 Received the ATLAS, Springer and UAB thesis awards.}{}
 \cventry{2010 - 2011}{M.Sc. in High-Energy Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{}{}
-\cventry{2004 - 2010}{B.Sc. in Computer Science,}{Universidad de Salamanca,}{Spain.}{}{}
-\cventry{2004 - 2010}{B.Sc. in Physics,}{Universidad de Salamanca,}{Spain.}{}{}{}
+\cventry{2004 - 2010}{B.Sc. in Computer Science,}{Universidad de Salamanca,}{Spain.}{\newline{}
+Extraordinary Graduation Award.}{}
+\cventry{2004 - 2010}{B.Sc. in Physics,}{Universidad de Salamanca,}{Spain.}{\newline{}
+Extraordinary Graduation Award, National Award for Excellence in Academic Performance.}{}
 
 \section{Languagues}
 Spanish (mother tongue), English (C2), German (C1), French (B1)
-
 
 \end{document}
