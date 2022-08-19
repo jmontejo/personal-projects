@@ -1,4 +1,4 @@
-#! /usr/bin/env python2.7
+#! /usr/bin/env python3
 """
 pdfize.py
   Makes a pdf view of the contents of the given folder and places it in it.
@@ -9,35 +9,41 @@ pdfize.py
   -> need to include header packages that include eps and png files
 """
 import os, sys, time
-from optparse import OptionParser
+from argparse import ArgumentParser
 
 def pdfize(folder,outfile,options):
   texfilename = os.path.join(folder,os.path.basename(folder)+".tex")
   while os.path.exists(texfilename): texfilename += ".tex"
   #to avoid overwritting pdf files called as the texfile
   while os.path.exists(texfilename[:-3]+"pdf"): texfilename += ".tex" 
-  print "pdfize: ",folder,"->",outfile
+  print("pdfize: ",folder,"->",outfile)
   with open(texfilename,"w") as texfile:
     header(texfile,options.docclass)
     toclean = processFolder(folder,texfile,texfilename,options,outfile)
     finish(texfile)
   ok = compile_clean(texfilename,outfile,folder,toclean,options.verbose)
   if not ok:
-    print "Output not created, empty?"
+    print("Output not created, empty?")
 
 def processFolder(folder,texfile,texfilename,options,outfile,level=0):
+  
+  if level==0:
+      foldername = f"\\verb|{folder}|"
+  else:
+      foldername = "/".join(folder.split("/")[-level:])
+      foldername = f"\\verb|{foldername}|"
   
   toclean = []
   images, files, folders = folderContent(folder,texfilename,outfile,options.keys,options.allkeys,options.veto)
   if options.verbose:
-    print folder
-    print " "*level+"images  :",images
-    print " "*level+"files   :",files
-    print " "*level+"folders :",folders
+    print(folder,foldername)
+    print("  "*level+"images  :",images)
+    print("  "*level+"files   :",files)
+    print("  "*level+"folders :",folders)
   if files:  processFiles(files,texfile,options.block)
-  if images: toclean += processImages(images,texfile,options.grid,options.block)
+  if images: toclean += processImages(images,texfile,options.grid,options.block, foldername)
   if options.recursive:
-    for f in folders: toclean += processFolder(f,texfile,texfilename,options,outfile,level+2)
+    for f in folders: toclean += processFolder(f,texfile,texfilename,options,outfile,level+1)
   return toclean
 
 def header(texfile,docclass):
@@ -96,12 +102,14 @@ def checkTex(filename):
       content = content[:content.find(enddoc)]
   return content
 
-def processImages(files,texfile,grid,blocks):
+def processImages(files,texfile,grid,blocks,folder):
   width = round(1./grid,2)
   toclean = set()
   for block in blocks:
-    texfile.write("\\newpage \n")
-    texfile.write("{\large "+block+"}\n")
+    if block != "":
+        texfile.write("\\newpage \n")
+    texfile.write("{\\large "+folder+"}\n")
+    texfile.write("{\\large "+block+"}\n")
     texfile.write("\\begin{center} \n")
     texfile.write("\\begin{tabular}{"+("c"*grid)+"} \n")
     caption = ""
@@ -140,12 +148,12 @@ def compile_clean(texfilename,outfile,outfolder,toclean, verbose):
     cmd = "pdflatex -output-directory "+outfolder+" -halt-on-error > /dev/null "+texfilename
   with open(texfilename) as f:
     if not f.read():
-      print "Empty tex file, skipping"
+      print("Empty tex file, skipping")
       os.remove(texfilename)
     else:
       status = os.system(cmd)
       if status!=0:
-        print "Compilation failed, check tex file"
+        print("Compilation failed, check tex file")
         os.system("rm "+base+"{log,aux}")
       else:
         os.system("rm "+base+"{log,tex,aux}")
@@ -159,79 +167,78 @@ def compile_clean(texfilename,outfile,outfolder,toclean, verbose):
   return os.path.exists(outfile)
 
 if __name__ == "__main__":
-  parser = OptionParser() 
-  parser.add_option ("-v","--verbose", 
+  parser = ArgumentParser() 
+  parser.add_argument ("folder", 
+                     nargs = "+",
+                     help="Folder to process")
+  parser.add_argument ("-v","--verbose", 
                      help="Print files as they are processed",
                      dest="verbose", 
                      action="store_true", 
                      default=False) 
-  parser.add_option ("-r","--recursive", 
+  parser.add_argument ("-r","--recursive", 
                      help="Iterate recursively over all the subfolders", 
                      dest="recursive", 
                      action="store_true", 
                      default=False) 
-  parser.add_option ("-o","--output-file", 
+  parser.add_argument ("-o","--output-file", 
                      help="Specify the output file. Default is foldername.pdf",
                      dest="outfile", 
                      default="") 
-  parser.add_option ("-O","--output-folder", 
+  parser.add_argument ("-O","--output-folder", 
                      help="Specify the output folder. Default is the folder over which it is running. \
                            This option is incompatible with -o when running over more than one folder. The output files will be the folder names.",
                      dest="outfolder", 
                      default="") 
-  parser.add_option ("-d","--document-class", 
+  parser.add_argument ("-d","--document-class", 
                      help="Specify the documentclass tag for the texfilename. Default is article",
                      dest="docclass", 
                      default="article") 
-  parser.add_option ("-g","--grid", 
+  parser.add_argument ("-g","--grid", 
                      help="Specify number of columns in which the images should be displayed. Default is 1",
                      dest="grid", 
                      default=1) 
-  parser.add_option ("-b","--block", 
+  parser.add_argument ("-b","--block", 
                      help="Specify a key which will be used to group results",
                      dest="block", 
                      action="append",
                      default=[""]) 
-  parser.add_option ("-k","--keys", 
+  parser.add_argument ("-k","--keys", 
                      help="Use only files matching at least one key (space separated list with quotes)",
                      dest="keys", 
                      default="") 
-  parser.add_option ("-K","--allkeys", 
+  parser.add_argument ("-K","--allkeys", 
                      help="Use only files matching all keys (space separated list with quotes)",
                      dest="allkeys", 
                      default="") 
-  parser.add_option ("-V","--veto", 
+  parser.add_argument ("-V","--veto", 
                      help="Use only files *not* matching key (space separated list with quotes)",
                      dest="veto", 
                      default="whatthefuckisthis") 
-  parser.add_option ("-u","--use-package", 
+  parser.add_argument ("-u","--use-package", 
                      help="Specify packages to be included in the main tex file",
                      dest="package", 
                      nargs = "+",
                      default=[]) 
   
-  options,args = parser.parse_args()
+  options = parser.parse_args()
   options.block.reverse()
   options.keys  = options.keys.split()
   options.allkeys  = options.allkeys.split()
   options.veto  = options.veto.split()
   
-  if not args:
-    print "Usage pdfize [options] folder"
-    sys.exit(1)
-
   try: options.grid = int(options.grid)
   except ValueError: 
-    print "Invalid value for grid:",options.grid
-    print "Setting it to default grid=1"
+    print("Invalid value for grid:",options.grid)
+    print("Setting it to default grid=1")
     options.grid = 1
 
-  if options.outfolder and options.outfile and len(args) > 1:
-    print "WARNING - An output folder and name has been specified, but you are running over more than one folder"
-    print "          To avoid overwritting of the files the output will be renamed to the folder name"
+  if options.outfolder and options.outfile and len(options.folder) > 1:
+    print("WARNING - An output folder and name has been specified, but you are running over more than one folder")
+    print("          To avoid overwritting of the files the output will be renamed to the folder name")
     options.outfile = ""
   
-  for folder in args:
+  for folder in options.folder:
     if not os.path.isdir(folder): 
       folder,"is not a folder, skipping"
       continue

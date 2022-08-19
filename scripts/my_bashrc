@@ -115,8 +115,8 @@ alias pyroot='source $MYGIT/scripts/pyroot.sh'
 alias comparePath='$MYGIT/scripts/comparePath.py'
 alias compareTree='$MYGIT/scripts/compareTree.py'
 alias hack='$MYGIT/scripts/hack.py'
-alias pdfize='python $MYGIT/scripts/pdfize.py'
-alias webize='python $MYGIT/scripts/createHtmlOverview.py'
+alias pdfize='$MYGIT/scripts/pdfize.py'
+alias webize='$MYGIT/scripts/createHtmlOverview.py'
 alias rename='set -f; reset_expansion python2.7 $MYGIT/scripts/renamer/rename.py'
 my_wiki(){
   dig +short txt $1.wp.dg.cx

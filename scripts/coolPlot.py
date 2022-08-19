@@ -38,11 +38,13 @@ Colors = [
     root.kTeal + 3,
     root.kPink + 10,
 ]
+
 def mycolor(h,dummy):
     if dummy: h -= 1
     return Colors[h]
-def mymarker(h):
-    return h+20
+def mymarker(h, dummy):
+    if dummy: h -= 1
+    return h+20+(1 if h>=2 else 0)
 
 def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False,folder="plots/mine/",binning=None,yields=False, rebin=0,log=False,rangex=None,yrange=None,yrangeratio=[0.45,1.55],plotratio=True,formats=("pdf",), legendTitle=None, sideline=0, additionals=[], additionalsdrawopts="", delete=False, sbratio=False,ratiofunction="", legendcoord=( 0.6,0.6,0.9,0.9), separation=False, overflow=True, statuncertainty=False, forcehistoption=False, doMarkers=False, xtitle=None, dummyRef=None, noLegend=False , execCustom=None):
     '''
@@ -150,7 +152,7 @@ def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False
             histo.SetLineColor(mycolor(h,dummyRef))
             histo.SetMarkerColor(mycolor(h,dummyRef))
             if doMarkers:
-                histo.SetMarkerStyle(mymarker(h))
+                histo.SetMarkerStyle(mymarker(h, dummyRef))
         histo.Draw(same)
         if xtitle and h==0:
             histo.GetXaxis().SetTitle(xtitle)
