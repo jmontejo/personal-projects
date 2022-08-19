@@ -1,8 +1,8 @@
 To whom it may concern,
 
-I am a data scientist and physicist working at CERN. I am positive that my experience in data analysis, modeling and visualization, as well as my background in programming, would make me a great fit for the Data Scientist position.
+I am a data scientist and physicist working at CERN. I am positive that my experience in data analysis, modeling and visualization, as well as my background in Computer Science, would make me a great fit for the Data Scientist position.
 
-I am passionate about research, statistics, and analytics, which led me to pursue two parallel Bachelors of Computer Science and Physics, followed by a doctorate in high-energy Physics. In my current work I have developed precise machine-learning models that allowed significant hypothesis testing and extraction of signals. I also developed valuable critical thinking and problem-solving skills that would make me a great addition to the XXXXX--@@@##$--XXXXXXX team.
+I am passionate about research, statistics, and analytics, which led me to pursue two parallel Bachelors of Computer Science and Physics, followed by a doctorate in high-energy Physics. In my current work I have developed precise machine-learning models that allowed significant hypothesis testing and extraction of signals. I also developed valuable critical thinking and problem-solving skills that would make me a great addition to the XXXXX--@@@--XXXXXXX team.
 
 I have extensive experience in Python, C++, and R. As a passionate Data Scientist, I am dedicated to continuously learning and enhancing my skills. My attached resume further outlines my education and experiences.
 
