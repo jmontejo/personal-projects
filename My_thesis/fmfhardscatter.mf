@@ -1,4 +1,4 @@
-% fmfhardscatter.mf -- do not edit, generated automatically by thesis_springer.tex
+% fmfhardscatter.mf -- do not edit, generated automatically by thesis.tex
 input feynmf
 require_RCS_revision "1.30";
 beginchar(1, 80*2.84526pt#, 45*2.84526pt#, 0);
