@@ -1,4 +1,4 @@
-#! /usr/bin/env python2.7
+#! /usr/bin/env python3
 from optparse import OptionParser
 import sys,os,subprocess
 
@@ -10,7 +10,7 @@ class pathDiff:
       self.skip = True
       return
     if verbose:
-      print "Comparing",path1,"and",path2  
+      print("Comparing",path1,"and",path2)  
     self.name1 = os.path.basename(path1)
     self.name2 = os.path.basename(path2)
     self.original1 = path1
@@ -75,15 +75,15 @@ class pathDiff:
       try:
         retcode = subprocess.call(command, shell=True)
         if retcode < 0:
-          print >>sys.stderr, "Child was terminated by signal", -retcode
+          print("Child was terminated by signal", -retcode, file=sys.stderr)
           sys.exit(1)
         elif retcode == 0:
           self.diff = False
         else:
           self.diff = True
           #print >>sys.stderr, "Child returned", retcode
-      except OSError, e:
-        print >>sys.stderr, "Execution failed:", e
+      except OSError as e:
+        print("Execution failed:", e, file=sys.stderr)
         sys.exit(1)
     else:
       if not missing:
@@ -109,10 +109,10 @@ class pathDiff:
       try:
         retcode = subprocess.call(command, shell=True)
         if retcode < 0:
-          print >>sys.stderr, "Child was terminated by signal", -retcode
+          print("Child was terminated by signal", -retcode, file=sys.stderr)
           sys.exit(1)
-      except OSError, e:
-        print >>sys.stderr, "Execution failed:", e
+      except OSError as e:
+        print("Execution failed:", e, file=sys.stderr)
         sys.exit(1)
     for i in self.subPaths:
       i.VimDiff()
@@ -143,14 +143,14 @@ class pathDiff:
       t2 = self.name2
       head = self.head
       while len(t1)>0 or len(t2)>0:
-        print fmt % (head+t1[:cut2],isDiff,head+t2[:cut2])
+        print(fmt % (head+t1[:cut2],isDiff,head+t2[:cut2]))
         t1=t1[cut2:]
         t2=t2[cut2:]
         fmt2 = "%"+str(len(head))+"s"
         head = fmt2 % " "
         
     else:
-      print fmt % (self.head+self.name1,isDiff,self.head+self.name2)
+      print(fmt % (self.head+self.name1,isDiff,self.head+self.name2))
     for i in self.subPaths:
       i.Print(maxprintlevel,length)
 
@@ -236,12 +236,12 @@ if __name__ == "__main__":
   try:
     columns      = int(options.columns)
     if columns <= 10 and columns > 0:
-      print "+++Warning+++ The width has to be at least 15 for a proper display"
-      print "+++Warning+++ Setting to 15"
+      print("+++Warning+++ The width has to be at least 15 for a proper display")
+      print("+++Warning+++ Setting to 15")
       columns = 15
   except ValueError: 
-    print "+++Error+++ Incorrect value for columns:",options.columns
-    print "+++Error+++ Will read the width from the terminal size"
+    print("+++Error+++ Incorrect value for columns:",options.columns)
+    print("+++Error+++ Will read the width from the terminal size")
     columns = -1
   if columns < 0:
     sh_rows, sh_columns = os.popen('stty size', 'r').read().split()
@@ -252,23 +252,23 @@ if __name__ == "__main__":
   try:
     maxlevel      = int(options.maxlevel)
     if maxlevel < 0:
-      print "+++Warning+++ Maximum level has to be possitive, or zero for no limit"
-      print "+++Warning+++ Setting to 'no limit'"
+      print("+++Warning+++ Maximum level has to be possitive, or zero for no limit")
+      print("+++Warning+++ Setting to 'no limit'")
       maxlevel = 0
   except ValueError: 
-    print "+++Error+++ Incorrect value for maxlevel:",options.maxlevel
-    print "+++Error+++ Will set it to 'no limit'"
+    print("+++Error+++ Incorrect value for maxlevel:",options.maxlevel)
+    print("+++Error+++ Will set it to 'no limit'")
     maxlevel = 0
   #--
   try:
     maxprintlevel      = int(options.maxprintlevel)
     if maxprintlevel < 0:
-      print "+++Warning+++ Maximum print level has to be possitive, or zero for no limit"
-      print "+++Warning+++ Setting to 'no limit'"
+      print("+++Warning+++ Maximum print level has to be possitive, or zero for no limit")
+      print("+++Warning+++ Setting to 'no limit'")
       maxprintlevel = 0
   except ValueError: 
-    print "+++Error+++ Incorrect value for maxprintlevel:",options.maxprintlevel
-    print "+++Error+++ Will set it to 'no limit'"
+    print("+++Error+++ Incorrect value for maxprintlevel:",options.maxprintlevel)
+    print("+++Error+++ Will set it to 'no limit'")
     maxprintlevel = 0
 
   full         = options.full
@@ -286,24 +286,24 @@ if __name__ == "__main__":
   no_binary    = options.no_binary or options.no_binary_ext
 
   if verbose:
-    print "Options:"
-    print "  verbose       :",verbose
-    print "  full          :",full
-    print "  all           :",all
-    print "  skip          :",skipmatch
-    print "  missing       :",missing
-    print "  missingonly   :",missingonly
-    print "  extension     :",extension
-    print "  excepted      :",excepted
-    print "  key           :",key
-    print "  keyveto       :",keyveto
-    print "  folderveto    :",folderveto
-    print "  columns       :",columns
-    print "  no binary     :",no_binary
-    print "  no binary_ext :",no_binary_ext
+    print("Options:")
+    print("  verbose       :",verbose)
+    print("  full          :",full)
+    print("  all           :",all)
+    print("  skip          :",skipmatch)
+    print("  missing       :",missing)
+    print("  missingonly   :",missingonly)
+    print("  extension     :",extension)
+    print("  excepted      :",excepted)
+    print("  key           :",key)
+    print("  keyveto       :",keyveto)
+    print("  folderveto    :",folderveto)
+    print("  columns       :",columns)
+    print("  no binary     :",no_binary)
+    print("  no binary_ext :",no_binary_ext)
   
   if len(args) != 2:
-    print "Need to specify the two paths to compare"
+    print("Need to specify the two paths to compare")
     sys.exit(1)
   
   path1 = os.path.abspath(args[0])

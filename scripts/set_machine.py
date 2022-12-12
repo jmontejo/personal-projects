@@ -1,19 +1,19 @@
-#! /usr/bin/env python2.7
+#! /usr/bin/env python3
 from optparse import OptionParser
 import sys,os, glob,shutil
 
 def dosetup(pc1, pc2):
   
-  print "dosetup", pc1, pc2
+  print("dosetup", pc1, pc2)
   cmd = "ssh "+pc1+" 'if [ ! -f .ssh/id_rsa ]; then ssh-keygen -q -t rsa; else exit 1; fi'"
-  print cmd
-  print os.popen(cmd).read()
+  print(cmd)
+  print(os.popen(cmd).read())
   cmd = "ssh "+pc2+" mkdir -p .ssh"
-  print cmd
-  print os.popen(cmd).read()
+  print(cmd)
+  print(os.popen(cmd).read())
   cmd = "ssh "+pc1+" 'cat .ssh/id_rsa.pub' | ssh "+pc2+" 'cat >> .ssh/authorized_keys'"
-  print cmd
-  print os.popen(cmd).read()
+  print(cmd)
+  print(os.popen(cmd).read())
   
   """
     In case it doesn't work
@@ -59,16 +59,16 @@ if __name__ == "__main__":
     sys.exit(0)
   if options.remove:
     if os.system("grep -q -w "+options.remove+" "+machinelist):
-      print "Machine not in list"
+      print("Machine not in list")
       sys.exit(1)
     error = os.system("sed -i '/"+options.remove+"/d' "+machinelist)
     if error:
-      print "Fucking sed in Mac, retrying"
+      print("Fucking sed in Mac, retrying")
       os.system("sed -ie'' '/"+options.remove+"/d' "+machinelist)
     sys.exit(0)
   if options.add:
     if not os.system("grep -q -w "+options.add+" "+machinelist):
-      print "Machine already in list"
+      print("Machine already in list")
       sys.exit(1)
     os.system("echo "+options.add+" >> "+machinelist)
     sys.exit(0)

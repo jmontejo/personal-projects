@@ -4,8 +4,8 @@ pyhf.set_backend("numpy")
 import math
 
 def significance(sig, bkg, bkgunc):
-    model = pyhf.simplemodels.hepdata_like(
-        signal_data=sig, bkg_data=bkg, bkg_uncerts=bkgunc
+    model = pyhf.simplemodels.uncorrelated_background(
+        signal=sig, bkg=bkg, bkg_uncertainty=bkgunc
     )
     observations = [s+b for s,b in zip(sig,bkg)]
     data = pyhf.tensorlib.astensor(observations + model.config.auxdata)
@@ -18,3 +18,11 @@ def significance(sig, bkg, bkgunc):
 
 if __name__ == "__main__":
     print(significance([float(sys.argv[1])],[float(sys.argv[2])],[float(sys.argv[3])]))
+    #print("Run 2 sig:",significance([ 2.14], [3.2], [0.5]))
+    #for lumi in (10,50,100,150):
+    #    lumisf = lumi/139.
+    #    sigsf = lumisf*1.27
+    #    bkgsf = lumisf*1.10
+    #    sig = significance([ 2.14, 2.14*sigsf], [3.2, 3.2*bkgsf], [0.5, 0.5*bkgsf])
+    #    print("Run 2+3 sig {}fb:".format(lumi) , sig)
+        
