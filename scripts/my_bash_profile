@@ -7,13 +7,13 @@ fi
 
 #------ Machine dependent settings
 case `hostname` in
-  *pic*) # ------- pic
-    export PS1="\[$(tput setaf 0)\]\[$(tput setab 2)\][\h] \W >\[$(tput sgr0)\] "
+  *pic* | *at3* ) # ------- pic
+    export PS1="\[$(tput setaf 0)\]\[$(tput setab 4)\][\h] \W >\[$(tput sgr0)\] "
     unset USERNAME
     echo "Type work"
     ;;
   *nifae*) #nifae
-    export PS1="\[$(tput setaf 0)\]\[$(tput setab 3)\][\h] \W >\[$(tput sgr0)\] "
+    export PS1="\[$(tput setaf 0)\]\[$(tput setab 2)\][\h] \W >\[$(tput sgr0)\] "
     ;;
   *lxplus*) # ------- lxplus
     export PS1="\[$(tput setaf 0)\]\[$(tput setab 3)\][\h] \W >\[$(tput sgr0)\] "

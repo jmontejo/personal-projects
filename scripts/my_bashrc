@@ -35,6 +35,12 @@ case `hostname` in
        stty erase '^?'
     fi
     ;;
+  *at3* )
+    export MYGIT="/nfs/pic.es/user/j/jmontejo/personal-projects/"
+    #if tty --quiet ; then
+    #   stty erase '^?'
+    #fi
+    ;;
   * ) #local
     export MANPATH=/opt/local/share/man:$MANPATH
     export PATH=/opt/local/libexec/gnubin/:$PATH
