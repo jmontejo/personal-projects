@@ -16,8 +16,19 @@ def significance(sig, bkg, bkgunc):
     q0 = pyhf.infer.test_statistics.q0(test_mu, data, model, init_pars, par_bounds, fixed_params)
     return math.sqrt(q0)
 
+def limit(sig, bkg, bkgunc):
+
+    model = pyhf.simplemodels.uncorrelated_background(
+        signal=sig, bkg=bkg, bkg_uncertainty=bkgunc
+    )
+    observations = [s+b for s,b in zip(sig,bkg)]
+    data = pyhf.tensorlib.astensor(observations + model.config.auxdata)
+    obs_limit, exp_limits = pyhf.infer.intervals.upper_limits.upper_limit( data, model )
+    return obs_limit, exp_limits
+
 if __name__ == "__main__":
-    print(significance([float(sys.argv[1])],[float(sys.argv[2])],[float(sys.argv[3])]))
+    print("Significance",significance([float(sys.argv[1])],[float(sys.argv[2])],[float(sys.argv[3])]))
+    print("Limit       ",limit([float(sys.argv[1])],[float(sys.argv[2])],[float(sys.argv[3])]))
     #print("Run 2 sig:",significance([ 2.14], [3.2], [0.5]))
     #for lumi in (10,50,100,150):
     #    lumisf = lumi/139.

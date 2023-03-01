@@ -32,6 +32,7 @@ case `hostname` in
     export PATH=/opt/local/bin:/opt/local/sbin:$PATH
     # Finished adapting your PATH environment variable for use with MacPorts.
     export PATH=$PATH:/usr/local/Cellar/python/3.7.7/Frameworks/Python.framework/Versions/3.7/bin
+    export PYTHONPATH=$PYTHONPATH:$MYGIT/scripts:/Users/jmontejo/miniforge3/lib/python3.10/site-packages
     ;;
 esac
 

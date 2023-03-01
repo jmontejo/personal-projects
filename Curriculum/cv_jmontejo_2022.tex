@@ -66,23 +66,21 @@
 \newif\ifAddTeaching  %% Teaching statement
 \newif\ifAddInternalTalks  %% References
 \newif\ifAddTalks  %% References
+\newif\ifAddPublications  %% References
 \AddReferencesfalse
 \AddStatementfalse
 \DoShortfalse
 \AddTeachingfalse
 \AddInternalTalksfalse
 \AddTalkstrue
+\AddPublicationstrue
 
 \AtBeginDocument{\hypersetup{colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue}}
 \AtBeginDocument{\renewcommand\refname{~}}
 
 \name{Javier}{Montejo Berlingen} %many FIXME around the CV, find them
-%%%%%%%%%%%%%%%%%%%%%%
-% SINCE YOU ARE READING THIS, LET ME REMIND YOU ABOUT THE IDEA OF HAVING A VERTICAL LINE IN THE MIDDLE
-% AND THE RESULTS AND POSITIONS ON BOTH SIDES TO GIVE CONTEXT OF THE TIMELINE
-%                                                                  CHECK 'CV nuevo layout.key' <----------
-%%%%%%%%%%%%%%%%%%%%%%
-\title{CERN Staff Physicist}                               % optional, remove / comment the line if not wanted
+%\title{PhD in Physics, BSc in Computer Science}                               % optional, remove / comment the line if not wanted
+\title{ }                               % optional, remove / comment the line if not wanted
 %\address{CERN 40/5-C11}{1217 Meyrin}{Switzerland}
 %\phone[fixed]{+41~786314562}
 %\email{jmontejo@cern.ch}                               % optional, remove / comment the line if not wanted
@@ -115,8 +113,10 @@
 
 
 \section{Education and Research Positions}
-\cventry{2017 - today}{CERN Staff Physicist}{}{}{
+\cventry{2022 - today}{KEK Assistant Professor}{}{}{
 \newline{}SUSY group convener (starting Oct. 2022).
+}{}
+\cventry{2017 - 2022}{CERN Staff Physicist}{}{}{
 \newline{}LHC LLP working group convener.
 \newline{}SUSY R-parity violating and long-lived subgroup convener.
 \newline{}Trigger Level-1 calorimeter algorithm and performance coordinator.
@@ -230,8 +230,14 @@ After the Run 2 data-taking period, I had the pleasure of defining the ATLAS phy
 }
 \cvitem{}{
 %\cvitem{Run~3: Trigger}{
-As part of my effort to improve the Run~3 triggers, I am currently Level-1 calorimeter algorithm and trigger performance coordinator.  I am leading the development and optimisation of reconstruction and identification algorithms that can maximise the performance gains from the upgraded calorimeter trigger electronics, exploiting the capabilities of the new system to its full potential.
+As part of my effort to improve the Run~3 triggers, I was appointed Level-1 calorimeter algorithm and trigger performance coordinator.  I lead the development and optimisation of reconstruction and identification algorithms that can maximise the performance gains from the upgraded calorimeter trigger electronics, exploiting the capabilities of the new system to its full potential.
 }
+\cvitem{}{
+I have also developed and proposed new triggers to access the challenging signatures of long-lived particles, that are strongly limited by current trigger strategies~\cite{Alimena:2021mdu}.
+}
+
+\fi %end not do short
+
 
 \ifAddStatement
 \clearpage
@@ -259,10 +265,17 @@ As part of my effort to improve the Run~3 triggers, I am currently Level-1 calor
 \ifAddInternalTalks
 \section{Conferences, schools and workshops}
 \else
-\section{Conference talks}
+\section{Selected conference talks}
+%I only list selected set of public presentations. ATLAS talks are assigned by the ATLAS Speakers Committee based on the significance of the presenter’s work in the collaboration and are on average less than one per year. Several of the presentations cover material from both ATLAS and CMS. Such kind of presentations are usually reserved to senior scientist with a broad knowledge of the field.
+%\vspace{0.3cm}
 \fi
+
+\cventry{Jun 2022}{29th International Conference on Supersymmetry and Unification of Fundamental Interactions (SUSY 2022),}{Ioannina,}{Greece}{\newline{}
+Search for rare and exotic decays of the Higgs boson in ATLAS
+    [\coloredLink{https://cds.cern.ch/record/2815616}{ATL-PHYS-SLIDE-2022-279}]
+}{}{}
 \cventry{Jun 2021}{Large Hadron Collider Physics (LHCP 2021),}{\sout{Paris},}{Virtual}{\newline{}
-BSM Higgs decays at ATLAS+CMS
+BSM Higgs decays at ATLAS and CMS
     [\coloredLink{https://cds.cern.ch/record/2773144}{ATL-PHYS-SLIDE-2021-283}]
 }{}{}
 \cventry{Jul 2020}{40th International Conference on High Energy Physics (ICHEP 2020),}{\sout{Prague},}{Virtual}{\newline{}
@@ -270,7 +283,7 @@ Triggering in the ATLAS experiment
     [\coloredLink{https://cds.cern.ch/record/2728145}{ATL-DAQ-SLIDE-2020-320}]
     [\coloredLink{https://cds.cern.ch/record/2742661}{Proceedings}]}{}{}
 \cventry{May 2019}{27th International Conference on Supersymmetry and Unification of Fundamental Interactions (SUSY 2019),}{Corpus Christi,}{Texas}{\newline{}
-Searches for supersymmetry in R-parity violating signatures at the LHC.
+Searches for supersymmetry in R-parity violating signatures at ATLAS and CMS.
     [\coloredLink{https://cds.cern.ch/record/2676781}{ATL-PHYS-SLIDE-2019-242}]
 }{}{}
 \ifAddInternalTalks
@@ -291,7 +304,7 @@ Sensitivity of prompt searches to long-lives particles.
 Data-driven methods in lepton+jets searches to evaluate the ttbar+jets and W+jets backgrounds.}{}{}
     \fi
 \cventry{May 2017}{Large Hadron Collider Physics (LHCP),}{Shangai,}{China.}{\newline{}
-Unconventional signatures and RPV supersymmetry. Plenary. [\coloredLink{https://cds.cern.ch/record/2266308}{ATL-PHYS-SLIDE-2017-310}]
+Unconventional signatures and RPV supersymmetry at ATLAS and CMS. Plenary. [\coloredLink{https://cds.cern.ch/record/2266308}{ATL-PHYS-SLIDE-2017-310}]
  \newline{}
 The ATLAS Run-2 Trigger Menu for higher luminosities: Design, Performance and Operational Aspects. [\coloredLink{https://cds.cern.ch/record/2265272}{ATL-DAQ-SLIDE-2017-255}] }{}{}
 \ifAddInternalTalks
@@ -348,12 +361,15 @@ ATLAS detector performance in 2011: calorimeters. \newline
 \input{references_body}
 \fi
 
+\ifDoShort
+\else
+\ifAddPublications
 \clearpage
 \section{List of publications}
 \bibliographystyle{atlasnote_modified}
 \bibliography{cv}
-
-\fi %end not do short
+\fi
+\fi
 
 \end{document}
 
