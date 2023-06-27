@@ -15,14 +15,14 @@ if __name__ == "__main__":
   if len(args) != 1:
     print("Path to $MYGIT needed: first_setup.py $MYGIT")
     sys.exit(1)
-  mysvn = args[0]+"/"
+  mygit = args[0]+"/"
 
   #original:(new,command to run before, command to run after)
   files = {
     "~/.bashrc"                   :("/scripts/my_bashrc",),
     "~/.bash_profile"             :("/scripts/my_bash_profile",),
     "~/.subversion/config"        :("/scripts/my_svnconfig.edit",
-                                        "sed  's/$MYGIT/%s/g' %s/scripts/my_svnconfig > %s/scripts/my_svnconfig.edit" % (mysvn.replace("/","\\/"),mysvn,mysvn) ),
+                                        "sed  's/$MYGIT/%s/g' %s/scripts/my_svnconfig > %s/scripts/my_svnconfig.edit" % (mygit.replace("/","\\/"),mygit,mygit) ),
     "~/.vim/colors/mymorning.vim" :("/scripts/my_morning.vim",
                                         "mkdir -p ~/.vim/colors"),
     "~/.vimrc"                    :("/scripts/my_vimrc",),
@@ -30,7 +30,7 @@ if __name__ == "__main__":
 
 
   for old, new_ in files.items():
-    new = mysvn+new_[0]
+    new = mygit+new_[0]
 
     print("-- "+old)
     if os.path.exists(os.path.expanduser(old)):
@@ -49,3 +49,15 @@ if __name__ == "__main__":
     if len(new_)>2:
       postcmd = new_[2]
       os.system(postcmd)
+
+    commands = [
+                'git config --global diff.tool vimdiff',
+                'git config --global merge.tool vimdiff',
+                'git config --global --add difftool.prompt false',
+                'git config --global user.name "Javier Montejo"',
+                'git config --global user.email jmontejo@cern.ch',
+                ]
+
+    for command in commands:
+        print(command)
+        os.system(command)
