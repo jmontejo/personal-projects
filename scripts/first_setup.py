@@ -1,4 +1,4 @@
-#! /usr/bin/env python2.7
+#! /usr/bin/env python3
 from optparse import OptionParser
 import sys,os
 
@@ -13,7 +13,7 @@ if __name__ == "__main__":
 
   options,args = parser.parse_args()
   if len(args) != 1:
-    print "Path to $MYGIT needed: first_setup.py $MYGIT"
+    print("Path to $MYGIT needed: first_setup.py $MYGIT")
     sys.exit(1)
   mysvn = args[0]+"/"
 
@@ -29,13 +29,13 @@ if __name__ == "__main__":
   }
 
 
-  for old, new_ in files.iteritems():
+  for old, new_ in files.items():
     new = mysvn+new_[0]
 
-    print "-- "+old
+    print("-- "+old)
     if os.path.exists(os.path.expanduser(old)):
       old_bak = old+".old"
-      print "Previous %s moved to %s" % (old, old_bak)
+      print("Previous %s moved to %s" % (old, old_bak))
       os.system("mv %s %s" %(old,old_bak))
       if options.clean:
         os.system("rm %s" % old_bak)

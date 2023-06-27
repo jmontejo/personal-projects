@@ -1,4 +1,4 @@
-#! /usr/bin/python2.7
+#! /usr/bin/python3
 
 import os,sys,glob,shutil,re
 from optparse import OptionParser
@@ -105,23 +105,23 @@ if __name__=="__main__":
   follow  = options.follow
 
   if len(args) != 2:
-    print "Usage: rename in_pattern out_pattern"
+    print("Usage: rename in_pattern out_pattern")
     sys.exit(1)
   if link and copy:
-    print "Incompatible options: copy+link"
+    print("Incompatible options: copy+link")
     sys.exit(1)
 
   in_pattern = pattern(args[0])
   out_pattern = pattern(args[1])
   if not in_pattern.compatible(out_pattern):
-    print "The patterns are not compatible, same number of wildcards '*' expected"
+    print("The patterns are not compatible, same number of wildcards '*' expected")
     sys.exit(1)
 
   if options.mapwildcard:
       try:
           mapwildcard       = dict((1+2*k,1+2*int(v)) for k,v in enumerate(options.mapwildcard.split(":"))) 
       except Exception:
-          print "Badly formed mapping, needs to be integers in the format x:x[:x ...]"
+          print("Badly formed mapping, needs to be integers in the format x:x[:x ...]")
           sys.exit(1)
   else:
       mapwildcard = dict()
@@ -133,21 +133,21 @@ if __name__=="__main__":
     if os.path.exists(out) and skip:
       continue
     if os.path.exists(out) and not force:
-      key = raw_input(out+" exists, overwrite? y/[n]")
-      if key is not "y": continue
+      key = input(out+" exists, overwrite? y/[n]")
+      if key != "y": continue
     if link:
       if os.path.lexists(out):
         os.remove(out)
-    print item+" --> "+out
+    print(item+" --> "+out)
     if not test:
       if follow and (copy or link) and os.path.islink(item):
         item = os.path.abspath(os.path.join(os.path.dirname(item),os.readlink(item)))
 
       if copy:
-				if os.path.isdir(item):
-					shutil.copytree(item,out)
-				else:
-					shutil.copy(item,out)
+                if os.path.isdir(item):
+                    shutil.copytree(item,out)
+                else:
+                    shutil.copy(item,out)
       elif link: os.symlink(os.path.abspath(item), out)
       else:      shutil.move(item,out)
 
