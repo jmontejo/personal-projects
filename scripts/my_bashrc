@@ -186,3 +186,6 @@ my_chain(){
 }
 alias chain='my_chain '
 
+jup () {
+    ssh -L ${1}:localhost:${1} -At jmontejo@lxplus.cern.ch ssh -L ${1}:localhost:${1} -At jmontejo@pcharvardml01.cern.ch
+}

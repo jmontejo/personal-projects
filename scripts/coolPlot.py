@@ -46,12 +46,15 @@ def mymarker(h, dummy):
     if dummy: h -= 1
     return h+20+(1 if h>=2 else 0)
 
-def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False,folder="plots/mine/",binning=None,yields=False, rebin=0,log=False,rangex=None,yrange=None,yrangeratio=[0.45,1.55],plotratio=True,formats=("pdf",), legendTitle=None, sideline=0, additionals=[], additionalsdrawopts="", delete=False, sbratio=False,ratiofunction="", legendcoord=( 0.6,0.6,0.9,0.9), separation=False, overflow=True, statuncertainty=False, forcehistoption=False, doMarkers=False, xtitle=None, dummyRef=None, noLegend=False , execCustom=None):
+def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False,folder="plots/mine/",binning=None,yields=False, rebin=0,log=False,rangex=None,yrange=None,yrangeratio=[0.45,1.55],plotratio=True,formats=("pdf",), legendTitle=None, sideline=0, additionals=[], additionalsdrawopts="", delete=False, sbratio=False,ratiofunction="", legendcoord=( 0.6,0.6,0.9,0.9), separation=False, overflow=True, statuncertainty=False, forcehistoption=False, doMarkers=False, xtitle=None, dummyRef=None, noLegend=False , execCustom=None, stack=False, data=None):
     '''
         dummyRef is used when plotting non-histogram objects such as TEfficiency. Use the dummyRef to get a histogram-like object to draw and then not display it
     '''
 
     todel = []
+    if data:
+        histolist = [data] + histolist
+        for h in histolist: print(h.GetTitle(), h.Integral())
     if not canvas:
         canvas =    root.TCanvas(name,name, 800, 800 )
         todel.append(canvas)
@@ -140,6 +143,8 @@ def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False
             legend.SetColumnSeparation(-0.1)
             pass
 
+    if stack:
+        hstack = root.THStack("thstack","thstack")
     toppad.cd()
     hmax = 0
     for h,histo in enumerate(copylist):
@@ -153,6 +158,9 @@ def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False
             histo.SetMarkerColor(mycolor(h,dummyRef))
             if doMarkers:
                 histo.SetMarkerStyle(mymarker(h, dummyRef))
+        if stack:
+            if not data or h!=0:
+                hstack.Add(histo)
         histo.Draw(same)
         if xtitle and h==0:
             histo.GetXaxis().SetTitle(xtitle)
@@ -183,8 +191,14 @@ def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False
         #for b in range(1,hcum.GetNbinsX()+1):
         #    print(b,hcum.GetBinLowEdge(b),hcum.GetBinContent(b),1-hcum.GetBinContent(b))
     if not yrange:
-        copylist[0].SetMaximum(hmax *(1.2 if not log else 10))
-        copylist[0].SetMinimum(0)
+        hmax *= 1.5 if not log else 10
+        hused = hstack if stack else copylist[0]
+        hused.SetMaximum(hmax)
+        hused.SetMinimum(0)
+    if stack:
+        hstack.Draw()
+        if data: copylist[0].Draw("same,E")
+        if not yrange: hmax = max(copylist[0].GetMaximum(), hstack.GetMaximum())
             
     if len(copylist)>1 or legendTitle:
         if legendTitle: legend.SetHeader(legendTitle)
