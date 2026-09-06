@@ -162,6 +162,7 @@ def coolPlot(name, histolist, titlelist=None, ref=0,canvas=None,normalized=False
             if not data or h!=0:
                 hstack.Add(histo)
         histo.Draw(same)
+        histo.Print("range")
         if xtitle and h==0:
             histo.GetXaxis().SetTitle(xtitle)
             histo.GetXaxis().SetTitleOffset(1.3)

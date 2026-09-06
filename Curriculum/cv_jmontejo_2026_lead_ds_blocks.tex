@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper,sans,colorlinks]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+\input{cv_jmontejo_2026_blocks}
+
+\usepackage{fontawesome}
+\usepackage{multicol}
+\usepackage{comment}
+
+\usepackage[scale=0.78, top=2.4cm, bottom=1.5cm]{geometry} 
+%\usepackage[scale=0.78, top=1.8cm, bottom=1.5cm]{geometry}
+
+\setlength{\hintscolumnwidth}{2.04cm}    %RESET BELOW            % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+%\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+\usepackage{tikzpagenodes}
+\usepackage{amstext}
+
+\AtBeginDocument{\hypersetup{citecolor=black,linkcolor=black,urlcolor=black,anchorcolor = black}} %needs colorlinks in documentclass up there ^^
+\AtBeginDocument{\renewcommand\refname{~}}
+
+\name{Javier Montejo Berlingen}{}
+\title{Team Lead Data Science} 
+%\social[linkedin]{john.doe}
+%\social[twitter]{jdoe}
+%\social[github]{jmontejo}
+%\social[linkedin]{jmontejo}
+%\phone{+49 1725302892}
+%\email{javier.montejo.berlingen@gmail.com}
+%\extrainfo{\faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin} }
+
+%\photo[100pt][0pt]{Javi_foto_curriculum_gimp_crop}
+\nopagenumbers{}
+
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north east)}]
+\node[anchor=north east,xshift=-2.1cm,yshift=-1.7cm]{\includegraphics[width=3.8cm]{Javi_foto_curriculum_gimp_crop}};
+\end{tikzpicture}
+
+\vspace*{-13mm}
+\emptysection{}
+\setlength{\hintscolumnwidth}{0cm} 
+\cvline{}{javier.montejo.berlingen@gmail.com}
+\cvline{}{+49 1725302892}
+\cvline{}{Chemine des Fins 4, 1218, Geneva}
+%\cvline{}{\faGithub~\href{https://github.com/jmontejo}{github} , \faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin}  }
+\setlength{\hintscolumnwidth}{2.04cm} 
+
+
+\section{About me}
+\headerDataScientist
+
+\headerRelocation
+
+\section{Career highlights}
+\begin{itemize}
+\item Delivered AI product generating €5M incremental revenue after rescuing a 3-year stalled project
+\item Led team of 9 to deploy visual search with 40\% conversion uplift, ROI in 10 months
+\item Coordinated 200+ researchers across 40 groups as CERN Supersymmetry group leader
+\item Real-time ML inference at microsecond latency on FPGAs for CERN trigger system
+\end{itemize}
+
+\section{Work experience}
+
+\textbf{Würth GmbH, Senior Data Scientist / Team Lead} \hfill Berlin, \textbf{2022 -- today}
+
+{\footnotesize \color{gray} \wurthDescription}
+\begin{itemize}
+\item \wurthLeadDataScientistCV
+\item \wurthLeadDataScientistAeLV
+\item \wurthLeadDataScientistStakeholders
+\item \wurthLeadDataScientistAWS
+\end{itemize}
+\vspace{0.1cm}
+\textit{ Skills: \wurthLeadDataScientistSkills}
+
+\vspace{0.5cm}
+\textbf{CERN, Research Physicist \& Programme Leadership,} \hfill Geneva, \textbf{2017 -- 2022}
+\begin{itemize}
+\item \cernStaffLeadDataScientistCoordination
+\item \cernStaffLeadDataScientistML
+\item \cernStaffLeadDataScientistTrigger
+\end{itemize}
+\vspace{0.1cm}
+\textit{ Skills: \cernStaffLeadDataScientistSkills}
+
+\vspace{0.5cm}
+\textbf{CERN Fellowship,} \hfill Geneva, \textbf{2015 -- 2017}
+\begin{itemize}
+\item \cernFellowDataScientistAnalysis
+\item \cernFellowDataScientistHiggs
+\end{itemize}
+\vspace{0.1cm}
+\textit{ Skills: \cernFellowDataScientistSkills}
+
+\section{Education}
+\education
+
+\section{Languages}
+\languages
+
+\end{document}
