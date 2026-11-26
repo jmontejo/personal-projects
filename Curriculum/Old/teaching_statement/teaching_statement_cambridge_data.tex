@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+
+% adjust the page margins
+\usepackage[scale=0.78]{geometry}
+\setlength{\hintscolumnwidth}{0.0cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+\usepackage{color}
+\usepackage{bm}
+\usepackage{amstext}
+
+\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+
+\nopagenumbers 
+
+% personal data
+\name{~Javier}{Montejo Berlingen}
+\renewcommand*{\namefont}{\fontsize{30}{0}\mdseries\upshape}
+%\phone[fixed]{+41~786314562}
+%\email{jmontejo@cern.ch}                               % optional, remove / comment the line if not wanted
+
+\usepackage{multibib}
+\newcites{article,confnote,proceedings}{{Articles},{Conference Notes},{Proceedings}}
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+\vspace{-0.5cm}
+
+\section{Teaching statement}
+\vspace{0.5cm}
+
+%%A statement of up to two pages setting out your approach to teaching and the contributions you can make to the new MPhil programme in Data Intensive Science.
+
+% data science in research computing, statistical data analysis, and machine learning and AI and the later covering the detailed application of these skills to specific scientific research frontiers. 
+% The data analysis project will be focused on investigating the reproducibility of a key scientific data analysis in a specific research area.
+% three topic areas: research computing and software development, statistical data analysis, and machine learning and AI
+% The data analysis project will be focused on investigating the reproducibility of a key scientific data analysis in the literature.
+
+%%%%%%%%% Teaching in broad sense, I like teaching
+\cvitem{}{
+Teaching in its broadest sense is an integral part of my daily commitments as a leading researcher in the ATLAS collaboration, and an incredibly satisfactory one. 
+During my career I have had the privilege to attract and supervise some outstanding students, post-docs, and fellows. The engagement and creativity of young scientists in my analysis teams has clearly been one of the pillars leading to strong and innovative results.
+%Besides the rewarding outcome of seeing students mature into colleagues, I also enjoy the process and the teaching-learning dynamic of challenging and being challenged. 
+%One of my main goals is always to enable my students and foster their self-efficacy and problem-solving skills.
+%Thus, whenever possible I try to provide them with the support to answer their questions by themselves.
+}
+
+%%%%%%%%% No formal lecturing so far, but mentoring
+\cvitem{}{
+Due to my affiliation with CERN during the last seven years, I did not have the opportunity to give lectures in the most traditional sense.
+However, due to my interest in contributing to the education and engagement of the next generation of young scientists, I have taken part in several mentoring and educational programs.
+I have been discussion leader at the 2021 CERN-Fermilab Hadron Collider Physics Summer School, moderator at the International Masterclass 2016--2018, supervisor of CERN summer students, and assistant at the Beamline for schools program.
+These experiences have been incredibly valuable, and have required me to adapt my approach in order to cater to the different needs of high-school, undergraduate, or PhD students.
+}
+
+%%%%%%%% My take on teaching
+\cvitem{}{
+My teaching philosophy is based on two overarching principles that I aim for in the classroom: 
+}
+\cvitem{}{
+\textbf{Clarity.} 
+I strive to be extremely clear in presenting material, in detailing expectations, and in expressing educational goals. 
+My own experience, both as a student and as a teacher, suggests that students who are unclear about expectations often get frustrated.
+My goal in a lecture, or simply addressing a question, is that each student develops an internal understanding and intuition of the concept being discussed, and couples that picture to the mathematical language by which we study, explain, and predict high energy physics. 
+%To accomplish this, the explanations I provide must be very clearly presented, to allow students to follow this dual path of developing an internal understanding and mastering the mathematical formalism that is used to express those ideas.
+Besides defining the teaching goal of each lecture and how it fits into the bigger picture of the entire course, it is also beneficial to communicate it to the students: knowing what one is supposed to learn, helps to learn it.
+%Exercises should directly relate to the lecture and present an opportunity to apply the concepts and strategies learned.
+}
+
+%%%%%%%%% Two examples, lack of engagement, and shyness to ask,
+\cvitem{}{
+\textbf{Active involvement.} Teaching is a form of communication, and as such both sides need to give and seek feedback to understand if the learning process is being successful.
+A teacher should strive to deliver great lectures, but also take an active involvement in understanding if the lecture is meeting the expected goal, and if the students are actually learning from it.
+Often students do not admit when they do not know or understand something, in fear of leaving a negative impression on their fellow students and teachers.
+Therefore, I find it very important to foster an environment that acknowledges that learning entails \emph{not knowing} and requires an active process to progress. 
+While teaching I make certain the students know that it will be necessary to ask questions, and that I expect them to do so.
+A second related issue is the lack of reaction by teachers to such kind of problems. In my personal experience, a complete silence with no questions after a lecture was never a sign that the whole classroom had fully grasped the concepts and topics that were explained. But rather a lack of engagement, shyness, and after some weeks of lectures a too large gap in knowledge to the material being covered. I have always tried to follow up an explanation with questions to gauge if it has been fully understood, and if needed provided further clarification of the possible nuances.
+Very often I found that despite my best efforts for clarity, previous misconceptions or simply confusions with similar concepts have derailed the explanation.
+Therefore, I always take responsibility for making sure that the lecture or explanation is having the desired effect, and I react adapting the message, tools and methods accordingly.
+}
+
+\cvitem{}{
+I'm positive that my education in Physics and Computer Science, together with my research experience are a great preparation for me to contribute to the three main topics covered in the major modules of the master:
+}
+\cvitem{}{
+\textbf{Research computing and software development.} I have written software for multiple physics analyses and frameworks, processing the $\sim$50 PB of recorded data in highly efficient ways. I have also contributed to the trigger system software, where latency constraints require highly optimised software to run within the $\mathcal{O}$(ms) buffer where the data can be held in the read-out systems. My formal education in Computer Science provides also the necessary formation to teach basic and advanced concepts of algorithms, data structures, coding and how they are applied in research. 
+}
+\cvitem{}{
+\textbf{Statistical data analysis.} The final and crucial step in any physics analysis is the measurement of parameters, extraction of confidence intervals, or rejection of parameterised hypotheses. I have extensive experience with statistical data analysis in all of its forms, especially model parameter estimation from maximum-likelihood fits to data. 
+}
+\cvitem{}{
+\textbf{Machine learning.} The impact of machine-learning techniques in particle physics can not be stressed enough, and it will become even more critical with the upcoming HL-LHC dataset. Besides the development and implementation of new techniques in the analysis that I have performed, I have also contributed to the formation of younger colleagues through tutorials in collaboration with the HEP software foundation (HSF). In particular, I prepared tutorials and lecture series to introduce students and CERN fellows into machine-learning applications for high-energy physics.
+}
+\vspace{0.1cm}
+
+\cvitem{}{
+My participation in minor modules would quite naturally be the application of these skills to particle physics research, where all three topics can be exercised. 
+In addition, the data analysis project can be performed on CERN open data, re-discovering the Higgs boson, or competing in the ATLAS machine learning challenge.
+}
+\vspace{0.5cm}
+
+\cvitem{}{
+In summary, I am eager to become an inspiring lecturer who delivers research-oriented education effectively, and helps students mature into thinking critically and working independently. 
+My formal education together with my physics research experience constitute an excellent formation to contribute strongly to the master's teaching programme.
+I am looking forward to the exciting opportunity to motivate and prepare the next generation of scientists for the future challenges of the field.
+}
+
+\end{document}

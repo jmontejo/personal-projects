@@ -1,0 +1,78 @@
+
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+% adjust the page margins
+\usepackage[scale=0.78]{geometry}
+\setlength{\hintscolumnwidth}{0.0cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+\usepackage{color}
+\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+
+\newcommand\ttbb{\ensuremath{t\bar{t}b\bar{b}}}
+\newcommand\ttbar{\ensuremath{t\bar{t}}}
+\newcommand\tttt{\ensuremath{t\bar{t}t\bar{t}}}
+\newcommand\ttH{\ensuremath{t\bar{t}H}}
+\newcommand\ttZ{\ensuremath{t\bar{t}Z}}
+\newcommand\ttW{\ensuremath{t\bar{t}W}}
+\newcommand\bbbar{\ensuremath{b\bar{b}}}
+\newcommand{\met}{\ensuremath{E_{{T}}^{{miss}}}}
+\newcommand{\pt}{\ensuremath{p_{T}}}
+
+\newif\ifAddReferences  %% References
+\newif\ifAddStatement  %% Statement of research interest
+\AddReferencestrue
+\AddStatementtrue
+
+\definecolor{moderncvblue}{rgb}{0.22,0.45,0.70}% light blue
+
+% personal data
+\name{Javier}{Montejo Berlingen}
+
+\usepackage{multibib}
+\newcites{article,confnote,proceedings}{{Articles},{Conference Notes},{Proceedings}}
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+\cvitem{}{
+}
+\vspace{0.8 cm}
+Dear Hiring Team at Cyncly,
+\newline
+
+I am excited to apply for the Senior Product Manager position at Cyncly. With a Ph.D. in high-energy physics, a B.Sc. in computer science, and over a decade of experience in data science and product management, I am eager to contribute with my expertise to the new challenges of the AI era.
+\newline
+
+In my current role as AI Product Manager at Würth GmbH, I lead cross-functional teams to develop AI-driven solutions. I have led the computer vision project line, which achieved over a 40\% increase in the search-to-purchase ratio. I have also identified business opportunities in procurement, where the development of predictive models for raw material price indices have led to an impressive increase in the outcome of price negotiation. The impact of this project is estimated to lie well above the million euro mark over the next five years.
+\newline
+
+During my tenure as a staff physicist at CERN I had the pleasure to lead and manage large-scale, collaborative projects. I also built my machine-learning expertise, applying computer vision algorithms to detector reconstruction tasks, developing novel algorithms to tackle complex combinatorial problems and pioneering simulation-free data analysis methods. These experiences underline my capacity to bridge technical depth with creative vision—a skill set I believe aligns seamlessly with the responsibilities outlined for this role. In addition, my technical background has allowed me to hone my analytical and problem-solving skills, developing a strongly data-driven approach to decision-making
+\newline
+
+Fluent in English, Spanish, and German, I bring strong communication skills to engage stakeholders across diverse technical and cultural backgrounds. 
+\newline
+
+I am thrilled by the opportunity to contribute to Cyncly’s vision and would welcome the chance to discuss how my background can drive the success of your AI initiatives. Thank you for considering my application. I look forward to the possibility of joining your team and advancing the boundaries of AI innovation together.
+\newline
+
+Best regards,
+\newline
+\newline
+\newline
+Javier Montejo Berlingen
+
+
+
+\end{document}
+
+
+%% end of file `template.tex'.

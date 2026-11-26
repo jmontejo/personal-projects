@@ -1,0 +1,92 @@
+% content/blocks.tex  --  all CV text as reusable blocks (single source of truth).
+% Naming: <where><Version><Topic>, e.g. wurthPMAeLV, cernStaffLeadCoordination.
+%   PM   = AI Product Manager versions      Lead = AI & Data Science Lead versions
+% Which blocks a CV uses is decided in versions/<Cluster>.tex, not here.
+% Old DataAnalyst / DataScientist blocks live in content/legacy_blocks.tex (not loaded by default).
+
+%%%%%%%%%%%%%%%%%%%% PROFILES AND TITLES
+\newcommand{\titlePM}{Senior AI Product Manager}
+\newcommand{\titleLead}{AI \& Data Science Lead}
+\newcommand{\titleLeadInternational}{AI \& Data Programme Lead}
+
+\newcommand{\profilePMFinance}{Senior AI Product Manager with 14 years of experience in AI, applied ML and technical product leadership. Ph.D. in Physics and B.Sc. in Computer Science, combining deep technical understanding with the ability to translate complex AI capabilities into business value. Experienced in taking technically challenging products from concept to production, leading cross-functional teams of 10–200+ people, and defining product strategy and multi-year roadmaps. Previously led high-stakes data-selection decisions at CERN, working across 100+ stakeholders in a highly complex, resource-constrained environment.}
+\newcommand{\profileLeadFinance}{Technical leader in AI and data science with a PhD in physics, BSc in Computer Science and 14 years of applied ML. I have led teams of 2–10 data scientists and engineers at Würth, shipping products with measurable commercial impact (~€7M estimated incremental revenue a year), and coordinated 200+ researchers at ATLAS/CERN. Strong in statistics and decisions under uncertainty; hands-on in Python, PyTorch, AWS (certified) and Databricks.}
+\newcommand{\profilePMInternational}{AI product manager with a PhD in physics and 14 years of experience coordinating large, multi-country technical programmes. At CERN I coordinated a 200-person organisation across 40 teams without direct authority and defined the trigger programme for 100+ stakeholders; at Würth I deliver AI products across Germany, France and Italy and hand them over to operations. EU citizen; English C2, French B2.}
+\newcommand{\profileLeadInternational}{Programme and technical leader in AI and data science with a PhD in physics and 14 years of experience. I coordinated 200+ researchers across 40 teams at ATLAS/CERN, built new research programmes from scratch and mentored fellows and PhD students; at Würth I have led cross-country AI teams of 2–10 people. EU citizen; English C2, French B2.}
+\newcommand{\profilePMPharma}{AI product manager with a PhD in physics and 14 years of applied ML and technical leadership. At Würth I scaled AI products across countries (Germany, Italy, now extending pan-European) with automated validation, documented data sources and handover to IT operations. Before that I set strategy for a 200-person ATLAS research group at CERN, where rigorous statistics and uncertainty quantification were the daily norm.}
+\newcommand{\profileLeadPharma}{Technical leader in AI and data science with a PhD in physics and 14 years of applied ML. At Würth I have led teams of 2–10 across Germany, France and Italy, building automated, validated data pipelines and handing operations to IT; at ATLAS I coordinated 200+ researchers. AWS-certified; hands-on in Python, PyTorch and Databricks.}
+\newcommand{\headerRelocation}{Native German and Spanish speaker, C2 English, returning to Switzerland after positions in Berlin and Geneva.}
+
+
+%%%%%%%%%%%%%%%%%%%% WURTH (common)
+\newcommand{\wurthTitle}{\textbf{Würth GmbH, \cvtitle,} Berlin, Germany. \hfill \textbf{2022 -- today}}
+\newcommand{\wurthDescription}{Würth is a global B2B wholesaler with revenues exceeding \euro20 billion, serving craft and trade businesses across 80+ countries.}
+
+%%%%%%%%%%%%%%%%%%%% WURTH PM
+\newcommand{\wurthPMProjects}{Led five parallel projects in the e-business, procurement and pricing divisions, building cross-functional and high-performing teams.}
+\newcommand{\wurthPMAWS}{Directed the migration of the group's analytical infrastructure to AWS; designed and delivered an upskilling programme for the wider data science organisation.}
+\newcommand{\wurthPMCV}{Consolidated three independent computer vision initiatives into a single coherent product. Led a newly-formed team of 9 data scientists and engineers to full deployment of an AI-powered visual search feature, achieving ROI within 10 months and a 40\% increase in search-to-purchase conversion.}
+\newcommand{\wurthPMCVbis}{Designed and secured budget for an AI-generated training-image pipeline replacing manual in-store photography, automated validation with a VLM judge and feedback ingestion. Allowed the roll-out to other European countries one year earlier.}
+\newcommand{\wurthPMAeLV}{Inherited a SaaS solution that had been in development for 3 years without shipping. Restructured the project, aligned backend, API, AI, and frontend workstreams, and delivered a production-ready solution in 9 months. The tool combines embedding indices, LLM reranker and unsupervised clustering to provide AI-generated product recommendations per tender line item — reducing  processing time by 25\%, increasing acceptance rates from 30\% to 40\%, and generating €7M in incremental annual revenue.}
+\newcommand{\wurthPMIOT}{Defined and executed a 2-year IoT product roadmap delivering intelligent diagnostics embedded directly in tools — enabling proactive identification of usage patterns and potential issues before clients experienced them. The resulting behavioural data layer now powers targeted sales campaigns and next-generation product development.}
+\newcommand{\wurthPMPricing}{Defined and executed a 2-year product roadmap in the procurement division. The resulting tool reached almost 100\% adoption by procurement managers, reducing preparation time for price negotiations by 50\%, and a 5\% improvement in the negotiated prices. The cost savings were over 100k EUR during the prototype phase and are estimated over a million per year after the full roll out. }
+\newcommand{\wurthPMCommunicator}{Served as the primary interface between data science teams and senior business stakeholders, translating technical constraints and AI capabilities into strategic decisions and board-level communications.}
+\newcommand{\wurthPMSkills}{Agile product development, roadmap planning, executive stakeholder management, data-driven decision-making, AI/ML product delivery, AWS (certified).}
+\newcommand{\wurthPMTORI}{AeLV became the proof of concept for TORI, a pan-European follow-on on the same architecture (20$\times$ users, multi-language tenders, AI-based pricing).}
+\newcommand{\wurthPMOps}{All data pipelines automated (validation with VLM-as-judge, confidence thresholds, feedback ingestion); operations handed over to IT with infrastructure, workshops and documentation.}
+
+%%%%%%%%%%%%%%%%%%%% WURTH LEAD
+\newcommand{\wurthLeadCV}{Consolidated three independent computer vision initiatives into a single coherent product. Led a newly-formed team of 9 data scientists and engineers, introducing LLM-enhanced training pipelines that reduced labelled image requirements by a factor of 10 and accelerating time to deployment. Delivered full production deployment an AI-powered visual search feature, achieving ROI within 10 months and a 40\% increase in search-to-purchase conversion.}
+\newcommand{\wurthLeadAWS}{Directed the migration of the group's analytical infrastructure to AWS, including architecture design, tooling selection, and a mentoring and upskilling programme for all group members.}
+\newcommand{\wurthLeadStakeholders}{Identified and prioritised strategic data science initiatives in collaboration with business stakeholders, assessing short- and long-term commercial potential. Reported monthly to the management board to drive data-informed decisions.}
+\newcommand{\wurthLeadCommunicator}{Strong communicator with experience presenting complex topics to stakeholders of all technical levels.}
+\newcommand{\wurthLeadSkills}{Strategic project prioritisation, executive stakeholder reporting, technical team leadership, mentoring \& upskilling,  Agile delivery, Python, Databricks, AWS (certified)}
+% Alternative to \wurthLeadCV with the team composition spelled out (numbers from the Lens summary)
+\newcommand{\wurthLeadCVTeam}{Led 9 people across Germany, France and Italy (2 data scientists, 2 engineers, two merged regional teams of 2) from a 5\%-adoption pilot to production: accuracy 92\% $\rightarrow$ 97\%, negative feedback 10\% $\rightarrow$ 8\%, users 10k $\rightarrow$ 20k.}
+% Same text as \wurthPMAeLV so the numbers live in one place (the old Lead text still said EUR 5M)
+\newcommand{\wurthLeadAeLV}{\wurthPMAeLV}
+
+%%%%%%%%%%%%%%%%%%%% CERN STAFF PM
+\newcommand{\cernTitle}{\textbf{CERN, Research Physicist \& Programme Leader,} Geneva, Switzerland. \hfill \textbf{2017 -- 2022}}
+\newcommand{\cernStaffPMCoordination}{Progressed through successive leadership roles, culminating as coordinator of the Supersymmetry group, a distributed organisation of 200+ researchers across 40 teams. Responsible for scientific direction, prioritisation, and cross-group alignment.}
+\newcommand{\cernStaffPMProjects}{
+Identified strategic gaps in the group's research portfolio and initiated four novel research programmes. Rebuilt engagement and output in a group that had been in decline for several years.}
+\newcommand{\cernStaffPMPipelines}{Functioned as de facto product owner for internal analysis tools and pipelines used across 3000+ collaboration members, balancing researcher needs, infrastructure constraints, and delivery timelines.}
+\newcommand{\cernStaffPMML}{Developed state-of-the-art machine-learning algorithms for combinatorial problems and simulation-free data analysis. Wrote the corresponding journal publications and presented at international conferences.}
+\newcommand{\cernStaffPMTeam}{Worked in cross-functional teams across multiple groups in a fast-paced and demanding environment. Delivered projects in time and enjoyed every step and every hurdle along the way with my colleagues. }
+\newcommand{\cernStaffPMSkills}{Python, PyTorch, Github, JIRA, Matplotlib.}
+\newcommand{\cernStaffPMTrigger}{Defined the Run 3 trigger menu, the data-selection system that keeps ${\sim}0.005\%$ of LHC collisions, balancing the demands of 100+ stakeholders against fixed hardware limits. Won the case for a 2$\times$ higher recording rate.}
+
+%%%%%%%%%%%%%%%%%%%% CERN STAFF LEAD
+\newcommand{\cernStaffLeadML}{
+Designed and deployed state-of-the-art ML algorithms for combinatorial optimisation and simulation-free inference~\href{https://arxiv.org/abs/2309.05728}{[link]}, published in peer-reviewed journals and presented at international conferences.}
+\newcommand{\cernStaffLeadTrigger}{Designed and implemented high-performance real-time inference software for the trigger system, with microsecond latency requirements met through custom quantized ML models executed on FPGAs — one of the most technically demanding ML deployment environments in experimental physics.}
+\newcommand{\cernStaffLeadCoordination}{Progressed through successive leadership roles, culminating as coordinator of the Supersymmetry group, a distributed organisation of 200+ researchers across 40 teams. Responsible for scientific direction, prioritisation, and cross-group alignment. Delivering projects in a fast-paced international environment under strict experiment-driven deadlines.}
+\newcommand{\cernStaffLeadSkills}{Python, PyTorch, Github, JIRA, Matplotlib.}
+\newcommand{\cernStaffLeadMentor}{Supervised 2 CERN fellows and 2 PhD theses; took part in hiring.}
+
+%%%%%%%%%%%%%%%%%%%% CERN FELLOW (shared by all versions)
+\newcommand{\cernFellowAnalysis}{Conducted statistical data analysis, Monte Carlo simulation, and uncertainty modelling as part of the ATLAS Collaboration — one of the largest scientific collaborations in the world.}
+\newcommand{\cernFellowHiggs}{Member of the team that discovered the Higgs boson particle, whose theoretical prediction was awarded with the 2013 Physics Nobel Prize. }
+\newcommand{\cernFellowSkills}{Python, C++, ROOT, Shell, statistical analysis. }
+
+%%%%%%%%%%%%%%%%%%%% EDUCATION AND LANGUAGES
+\newcommand{\education}{
+\cventry{2025}{Change management certificate}{Mannheim Business School,}{Germany.}{}{}
+\cventry{2024}{Product Manager certificate}{Digital Product School, TU München}{Germany.}{}{}
+\cventry{2011 - 2015}{Ph.D. in Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{\newline{}
+%UAB physics thesis award, ATLAS thesis award, and Springer thesis award.}{}
+UAB physics thesis award.\newline{}ATLAS experiment thesis award.\newline{}Springer thesis award. Published as a Springer monograph.}{}
+\cventry{2010 - 2011}{M.Sc. in Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{}{}
+\cventry{2004 - 2010}{B.Sc. in Computer Science,}{Universidad de Salamanca,}{Spain.}{\newline{}
+Extraordinary Graduation Award.}{}
+\cventry{2004 - 2010}{B.Sc. in Physics,}{Universidad de Salamanca,}{Spain.}{\newline{}Extraordinary Graduation Award.\newline{}National Award for Excellence in Academic Performance.}{}{}
+}
+\newcommand{\languages}{
+\begin{itemize}
+\item \textbf{Spanish:}  mother tongue.
+\item \textbf{German:}  mother tongue.
+\item \textbf{English:} C2, Cambridge Proficiency exam.
+\item \textbf{French:}  B2
+\end{itemize}
+}

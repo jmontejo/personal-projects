@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+
+\usepackage{fontawesome}
+\usepackage{multicol}
+
+%\usepackage[scale=0.78]{geometry} 
+\usepackage[scale=0.81]{geometry}
+
+\setlength{\hintscolumnwidth}{2.04cm}    %RESET BELOW            % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+\usepackage{tikzpagenodes}
+
+\AtBeginDocument{\hypersetup{colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue}}
+\AtBeginDocument{\renewcommand\refname{~}}
+
+\name{Dr.}{Javier Montejo Berlingen}
+%\social[linkedin]{john.doe}
+%\social[twitter]{jdoe}
+%\social[github]{jdoe}
+%\photo[100pt][0pt]{Javi_foto_curriculum_gimp_crop}
+\nopagenumbers{}
+
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+
+\section{Diplomas and certificates}
+\begin{itemize}
+\item Ph.D. in physics
+\item M.Sc. in physics
+\item B.Sc. in computer science
+\item B.Sc. in physics
+\item English Proficiency certificate (C2)
+\end{itemize}
+
+\end{document}

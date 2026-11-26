@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+
+% adjust the page margins
+\usepackage[scale=0.75]{geometry}
+\setlength{\hintscolumnwidth}{0.0cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+\usepackage{color}
+\usepackage{bm}
+\usepackage{amstext}
+
+\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+
+\newcommand\ttbb{\ensuremath{t\bar{t}b\bar{b}}}
+\newcommand\ttbar{\ensuremath{t\bar{t}}}
+\newcommand\tttt{\ensuremath{t\bar{t}t\bar{t}}}
+\newcommand\ttH{\ensuremath{t\bar{t}H}}
+\newcommand\ttZ{\ensuremath{t\bar{t}Z}}
+\newcommand\ttW{\ensuremath{t\bar{t}W}}
+\newcommand\bbbar{\ensuremath{b\bar{b}}}
+\newcommand{\met}{\ensuremath{E_{{T}}^{{miss}}}}
+\newcommand{\pt}{\ensuremath{p_{T}}}
+
+% personal data
+\name{Javier}{Montejo Berlingen}
+\renewcommand*{\namefont}{\fontsize{30}{0}\mdseries\upshape}
+%\phone[fixed]{+41~786314562}
+%\email{jmontejo@cern.ch}                               % optional, remove / comment the line if not wanted
+
+\usepackage{multibib}
+\newcites{article,confnote,proceedings}{{Articles},{Conference Notes},{Proceedings}}
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+\vspace{-0.5cm}
+
+\setlength{\parskip}{8pt}
+
+\section{\huge{Statement of research interest}}
+\vspace{0.5cm}
+
+%A research proposal of no longer than 3 pages, highlighting synergies with existing research activities within the relevant departments and how they might enhance interdisciplinary interactions in data science.
+% ambitious research programme aimed at understanding fundamental mechanisms in their subject area through advanced analysis of large scientific datasets. 
+% ----^^^^^^ need to make very clear why this
+
+% Run 3 as playground for the immense HL-LHC data
+% Anomaly searches in HL-LHC, change of paradigm wrt training simulation-based classifiers that are highly model-dependent
+
+%%%%%%%%% Intro, LHC dataset 
+\indent The large hadron collider (LHC) at CERN has provided over the last decade an unprecedented dataset to explore the energy frontier in particle physics.
+Since the discovery of the Higgs boson, no evidence for beyond Standard Model (BSM) physics has been observed and stringent limits have been set on the most popular models. 
+The motivation for some form of new physics is still strong, but it is obvious that it is not manifested through the models that were the main focus of attention.
+Despite this discouraging scenario, it is important to note that the LHC has only delivered about 5\% of the expected integrated luminosity.  
+In order to harness the massive potential of the future high-luminosity LHC (HL-LHC) dataset, new analysis paradigms are required. 
+
+I want to pursue the development of new ground-breaking analysis techniques that enable sensitive tests for possible BSM effects in the LHC dataset, especially the least explored portions of it. This work would focus on two related lines of research: enabling searches in previously unexplored final states, and developing methods to maximise the sensitivity without reliance on a fixed signal hypothesis. This approach maximises the discovery potential without imposing any prior or prejudice on what to expect from nature.
+The particular techniques that I describe in this research statement should be taken as an illustration of how current problems could be approached, but by no means should they be understood as those problems being almost solved. The level of precision demanded to match the experimental needs, and the many subtleties related to working with an unlabelled dataset will demand in many cases a breakthrough in the methods to be used, rather than building on existing techniques as described in the given examples.
+
+%\subsection{The hierarchy problem as a guide to explore new signatures}
+%%% hierarchy problem and the challenge of SUSY dimensionality
+%One of the biggest open questions in particle physics is the \emph{hierarchy problem}. The fact that the Higgs boson mass is at the electroweak scale, despite the potentially massive radiative corrections that should bring it up to the Planck scale. Supersymmetry has long been postulated as a solution to the hierarchy problem. However, the most minimal supersymmetric models are defined by more than 100 free parameters and  the exhaustive exploration of experimental signatures in a 100-dimensional parameter space is obviously unfeasible. Therefore, most of the work has been oriented towards the exploration of much simpler models where ad-hoc assumptions are introduced and reduce to a manageable set of signatures. After decades of experimental searches, collider experiments have excluded most of the theoretically-favoured parameter regions. Before dismissing supersymmetry, it is worth noting that it still provides a natural solution to the hierarchy problem when varying the simplifying ad-hoc assumptions. Some examples are R-parity violating (RPV) models, stealth scenarios or compressed mass spectra. These models are not neglected or forgotten by the theory community, but are experimentally much more challenging and therefore so far not addressed. 
+%These models should serve as guidance to identify well-motivated experimental signatures that are not probed yet. However, we should not restrict the search to particular models, but consider seriously that Nature could be wildly different from the theories that we cherish. Therefore, the development of powerful model-independent searches that do not rely on a predefined signal hypothesis, in particular in unexplored final states, is a necessary step to fully exploit the HL-LHC dataset.
+
+%, without priors or assumptions about specific signal models. Out of the variety of experimental signatures that can be considered at the LHC, there is a subset 
+%Objective is powerful model-independent searches. New methods to test new signatures. New techniques to improve the performance of HL-LHC, and as testing ground for FCC. 
+
+
+\subsection{Solving combinatorial problems in multi-object final states}
+One example of an existing model-independent analysis is the search for a resonance in a given di-object mass spectrum. Using weak-supervision techniques an optimal data-driven classifier can be trained for each mass hypothesis without input from simulation. However such analyses are restricted to new heavy particles decaying into two particles, from which the mass can be reconstructed. A much harder scenario is presented when new particles are pair-produced, and decay to a high-multiplicity final state. Such scenarios are commonly predicted, for example in supersymmetric models with R-parity violation, Randall-Sundrum models, or minimum flavour violation models. The reconstruction of the particle mass is here a prerequisite in order to apply a model-independent analysis. However, the mass reconstruction faces a combinatorial problem with more than 10.000 possible assignments. Some solutions to this combinatorial problem have been proposed by exploiting neural networks, but always rely on a fixed signal hypothesis.
+
+I want to explore new machine-learning techniques to solve combinatorial assignment problems without reliance on any signal hypothesis. One possible approach is to cast the problem as a partition problem over the set of objects, with the target of finding the best partition into two sets that maximises the similarity between sets. A good metric to measure similarity in collider events is the energy mover's distance, which is a $p$-Wasserstein metric. However, this metric can not be used directly as loss function to be minimised as it is the solution to an optimal transport problem and therefore not differentiable. The development of surrogate models or differentiable approximations would allow the training of algorithms that identify the correct partition by minimising this distance, solving the combinatorial problem without a specific signal hypothesis.
+
+This kind of combinatorial problem is not unique to the multi-jet final state. It has the potential to be used for any other multi-object final state and would be sensitive to any BSM model with a high-multiplicity decay, regardless of the particle mass, spin, or structure of the decay.
+
+\subsection{High-precision simulation-free background estimation}
+% Development of data-driven techniques
+In the pursuit of expanding the scope of LHC searches beyond model priors, the exploration of new signatures will be a key aspect. The majority of these uncovered experimental signatures are by definition uncommon, under-studied, and beyond the predictive capabilities of Monte-Carlo simulation programs. Analyses in these final states will therefore rely heavily on data-driven methods to estimate the backgrounds. 
+However, current data-driven techniques have strong limitations in their applicability, not being able to model the full dimensionality of the final state, or leading to massively large uncertainties.  They are therefore often limited to the estimation of instrumental or subdominant backgrounds. I am interested in exploring and developing new background estimation methods based on combinations of machine-learning and data-driven techniques that will enable searches in new uncommon final states.
+As an example, the estimation of density ratios via neural networks has been used by LHC analyses to provide a data-driven background estimation under certain conditions. However, fully new techniques need to be developed for the challenging cases where these conditions are not satisfied: a mixture of processes contribute instead of a single dominant source of background, the background prediction has to be extrapolated in phase-space rather than interpolated, or the data statistics is too low to provide a training sample. These three challenges in fact affect most of the analyses at the LHC and new methods that can address this will provide ground-breaking tools to expand the final states that can be analysed.
+
+As a particular example of such a final state and possible ways to approach it, I want to discuss the experimental final state with 6 $b$-jets ($b$-jets are jets that are identified as originating from $B$-hadron decays). This final state has been flagged as a highly interesting probe for triple-Higgs production or double-Higgs in association with top quarks. However, the estimation of the background through simulation is completely unreliable. The expected number of events in this final state is $\mathcal{O}(100)$ which in principle limits its usage to train ML algorithms. A possible approach is to exploit all the events with a lower number of $b$-jets, modelled as a sequence, and train a network with recurrent architecture such as an LSTM to predict the kinematics of events with an arbitrary number of $b$-jets based on events with one less $b$-jet. The high statistics of events with lower $b$-jet multiplicity provide an excellent training sample, and the challenge becomes controlling the out-of-domain generalisation to extrapolate the sequence to the desired 6 $b$-jet final states or even beyond.
+
+The development of new simulation-free background estimation techniques will be a crucial ingredient to break current boundaries and study unexplored signatures. By developing such pioneering tools and scrutinising new portions of data, the programme maximises the discovery potential for new signals in the massive HL-LHC dataset.
+
+\subsection{Differentiable detector design}
+Looking further into the future, I would be excited to become involved in the physics studies and design of the next generation of particle-physics experiments. The design of an experiment is usually described as an optimisation problem with a set of physics targets, such as the precision of a set of measurements or sensitivity to possible BSM processes. In practice, these targets are then reduced to a set of proxy requirements on the performance of the detector, based on intuition of the most sensitive experimental final states. This is followed by a human-driven design, mostly rooted in previous experience, to achieve that performance. The at-the-time state-of-the-art reconstruction methods are applied, but different methods might be more optimal when varying the layout.
+
+I want to establish a line of research toward differentiable detector design, considering end-to-end optimisation based directly on the outcome of the experiment. This approach would allow the exploration of new detector layouts, free from historical biases, possibly leading to paradigm-shifting designs. It would take into account in the optimisation both the detector layout and also the extraction of information from the interactions with sensitive elements. This kind of long-term research programme would clearly not start with the scope of particle-physics collider experiments but would be very promising for the design of smaller experiments or proof-of-principle concept designs.
+
+Such a differentiable design research line would naturally be applicable across experimental fields. It can have a high impact on relatively young research areas, such as gravitational wave detectors, or those where the scale and complexity of the experiments have forced a factorised approach where new possibilities are hard to discover, such as high-energy collider experiments.
+
+%%%%%%%Conclusion
+\subsection{Conclusions}
+As discussed, ten years after the observation of the Higgs boson many open questions in the Standard Model remain unanswered. The absence of any clear hint for new physics requires a broader search programme beyond the guidance of theoretical models. The development of powerful model-independent searches, and the exploration of uncovered final states, is a necessary step to fully exploit the HL-LHC dataset and understand profound questions such as the hierarchy problem, the nature of dark matter, the matter asymmetry in the universe, and many others. The overwhelming amount of data to come will represent an incredible challenge, but also an opportunity for particle physics.
+ I consider that a dedicated programme involving the development of novel techniques is crucial to fully capitalise on the upcoming dataset and address fundamental questions of the Standard Model.  
+ 
+%At the same time, the field keeps evolving with new experiments being proposed and designed. I would like to contribute  and I would greatly enjoy The possibilities to shape the future
+
+%I would greatly enjoy the opportunity to become heavily involved in the physics studies and design of future detectors, as well as to engage and lead the next generation of young physicists in ground-breaking science.
+
+\end{document}
+
+
+%% end of file `template.tex'.

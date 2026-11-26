@@ -1,0 +1,81 @@
+
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+% adjust the page margins
+\usepackage[scale=0.78]{geometry}
+\setlength{\hintscolumnwidth}{0.0cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+\usepackage{color}
+\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+
+\newcommand\ttbb{\ensuremath{t\bar{t}b\bar{b}}}
+\newcommand\ttbar{\ensuremath{t\bar{t}}}
+\newcommand\tttt{\ensuremath{t\bar{t}t\bar{t}}}
+\newcommand\ttH{\ensuremath{t\bar{t}H}}
+\newcommand\ttZ{\ensuremath{t\bar{t}Z}}
+\newcommand\ttW{\ensuremath{t\bar{t}W}}
+\newcommand\bbbar{\ensuremath{b\bar{b}}}
+\newcommand{\met}{\ensuremath{E_{{T}}^{{miss}}}}
+\newcommand{\pt}{\ensuremath{p_{T}}}
+
+\newif\ifAddReferences  %% References
+\newif\ifAddStatement  %% Statement of research interest
+\AddReferencestrue
+\AddStatementtrue
+
+\definecolor{moderncvblue}{rgb}{0.22,0.45,0.70}% light blue
+
+% personal data
+\name{Javier}{Montejo Berlingen}
+
+\usepackage{multibib}
+\newcites{article,confnote,proceedings}{{Articles},{Conference Notes},{Proceedings}}
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+\cvitem{}{
+}
+\vspace{0.8 cm}
+
+Dear Hiring Team,
+\newline
+
+I am applying for the Senior Product Manager role on Nexthink's AI-powered IT support product. The position sits at exactly the intersection where I have spent the last several years: building AI products that detect and resolve problems before users are aware of them, at enterprise scale.
+\newline
+
+
+At Würth, I inherited an AI web application that had been stuck in development for three years and shipped it in nine months. The product uses AI to extract and structure unstructured input, then delivers intelligent recommendations to employees at the point of decision — reducing processing time by 30\% and generating €5M in incremental revenue in its first year. In parallel, I led an IoT roadmap specifically designed to surface issues proactively, before clients experienced them. These are not adjacent experiences to what Nexthink is building — they are the same problem in a different domain.
+\newline
+
+
+What draws me to this role specifically is the ambition to move IT support from reactive ticketing to autonomous resolution. That is a genuinely hard product problem: it requires deep integration with real-world workflows, careful calibration of when AI acts versus escalates, and relentless focus on the employee experience at the moment of frustration. I have navigated exactly this tension — balancing AI autonomy with user trust — and I know how to build the cross-functional alignment needed to ship it at scale.
+\newline
+
+I also bring the technical depth to work as a genuine partner to engineering and data science, not just a requirements translator. My background in ML and my hands-on contributions to the products I have led mean I can engage credibly on model design, system architecture, and data strategy — while keeping the product vision sharp and the roadmap executable.
+\newline
+
+I would welcome the opportunity to discuss the role and share more about the products behind these results. Please feel free to reach out at any time.
+\newline
+
+Best regards,
+\newline
+\newline
+\newline
+Javier Montejo Berlingen
+
+
+
+\end{document}
+
+
+%% end of file `template.tex'.

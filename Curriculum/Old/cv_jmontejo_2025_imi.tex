@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper,sans,colorlinks]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+
+\usepackage{fontawesome}
+\usepackage{multicol}
+\usepackage{comment}
+
+\usepackage[scale=0.8, top=2.4cm, bottom=1.5cm]{geometry} 
+%\usepackage[scale=0.78, top=1.8cm, bottom=1.5cm]{geometry}
+
+\setlength{\hintscolumnwidth}{2.04cm}    %RESET BELOW            % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+%\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+\usepackage{tikzpagenodes}
+\usepackage{amstext}
+
+\AtBeginDocument{\hypersetup{citecolor=black,linkcolor=black,urlcolor=black,anchorcolor = black}} %needs colorlinks in documentclass up there ^^
+\AtBeginDocument{\renewcommand\refname{~}}
+
+\name{Javier Montejo Berlingen}{}
+\title{Data Analyst and Data Scientist} 
+%\social[linkedin]{john.doe}
+%\social[twitter]{jdoe}
+%\social[github]{jmontejo}
+%\social[linkedin]{jmontejo}
+%\phone{+49 1725302892}
+%\email{javier.montejo.berlingen@gmail.com}
+%\extrainfo{\faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin} }
+
+%\photo[100pt][0pt]{Javi_foto_curriculum_gimp_crop}
+\nopagenumbers{}
+
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north east)}]
+\node[anchor=north east,xshift=-2.1cm,yshift=-1.7cm]{\includegraphics[width=3.8cm]{Javi_foto_curriculum_gimp_crop}};
+\end{tikzpicture}
+
+\vspace*{-13mm}
+\emptysection{}
+\setlength{\hintscolumnwidth}{0cm} 
+\cvline{}{javier.montejo.berlingen@gmail.com}
+\cvline{}{+49 1725302892}
+\cvline{}{Chemine des Fins 4, 1218, Geneva}
+\cvline{}{\faGithub~\href{https://github.com/jmontejo}{github} , \faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin}  }
+\setlength{\hintscolumnwidth}{2.04cm} 
+
+
+\vspace*{6mm}
+Senior data analyst and data scientist with a Ph.D. in physics and B.Sc. in computer science. I have more than 10 years of experience leading data-analysis projects in research and industry 
+over a wide variety of topics such as procurement, computer vision, pricing, and statistical analysis and modelling of over 50 PB of data.
+%I am thrilled to work apply my problem-solving skills on the most complex challenges 
+%I am excited to dive into the most complex challenges and employ my creativity and problem-solving skills to develop data strategies and analyses that lead to an in-depth understanding and data-driven decisions. 
+I have been part and also led teams of scientists and analysts in very agile and demanding environments. This has given me a very broad perspective, from a high-level business vision to a low-level technical detail.
+
+Due to family reasons I am relocating to Switzerland and looking for the next challenge.
+
+\begin{comment}
+
+\end{comment}
+
+
+\section{Work experience}
+
+\textbf{Würth GmbH, Senior Data Analyst,} Berlin, Germany. \hfill \textbf{2024 -- today}
+
+{\small \color{gray} Würth is a B2B worldwide wholesaler of equipment for craft businesses, with a revenue of over 20 billion EUR.}
+\begin{itemize}
+\item Data analysis for projects in the procurement, e-business and pricing divisions. Developed monitoring dashboards for procurement managers, reducing preparation time for price negotiations by 50\% and including price index forecasts. 
+\item Identify strategic projects together with business stakeholders to analyze short- and long-term potential. Reported monthly to the management board to drive data-informed decisions. 
+\item Migration of the group analysis infrastructure to Amazon Web Services (AWS), including the mentoring and training for all group members.
+\item Strong communicator with experience presenting complex topics to stakeholders of all technical levels.
+
+\end{itemize}
+\vspace{0.1cm}
+\textit{ Skills: Python, Databricks, SQL, Power BI, Excel, Scrum, AWS certification.}
+
+\vspace{0.5cm}
+\textbf{CERN, Research physicist,} Geneva, Switzerland. \hfill \textbf{2017 -- 2023}
+\begin{itemize}
+\item Data Quality Manager for the Calorimeter system. Development of quality-assurance algorithms for real-time data validation and quality-control of the recorded dataset. 
+\item Developed state-of-the-art machine-learning algorithms for combinatorial problems and simulation-free data analysis. Wrote the corresponding journal publications and presented at international conferences.
+\item Design and implementation of high-performance software for the trigger system, with micro-seconds execution times. Developed data-cleaning algorithms to avoid experimental noise bursts.
+\item Worked in cross-functional teams across multiple groups, aligning different timescales and priorities, leading multiple parallel projects to timely results.
+\end{itemize}
+\vspace{0.1cm}
+\textit{ Skills: Python, machine-learning, Github, JIRA, Matplotlib.}
+
+\vspace{0.5cm}
+\textbf{CERN fellowship,} Geneva, Switzerland. \hfill \textbf{2015 -- 2017}
+\begin{itemize}
+\item Data analysis, Monte-Carlo simulation, uncertainty treatment, rigorous statistical analysis and visualization of the results. 
+\item Member of the Higgs Team at the ATLAS Collaboration, who discovered the Higgs boson particle, whose theoretical prediction was awarded with the 2013 Physics Nobel Prize.
+\end{itemize}
+\vspace{0.1cm}
+\textit{ Skills: Python, C++, Shell.}
+
+\section{Education}
+\cventry{2011 - 2015}{Ph.D. in Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{\newline{}
+%UAB physics thesis award, ATLAS thesis award, and Springer thesis award.}{}
+UAB physics thesis award.\newline{}ATLAS thesis award.\newline{}Springer thesis award.}{}
+\cventry{2010 - 2011}{M.Sc. in Physics,}{Universitat Aut\'onoma de Barcelona,}{Spain.}{}{}
+\cventry{2004 - 2010}{B.Sc. in Computer Science,}{Universidad de Salamanca,}{Spain.}{\newline{}
+Extraordinary Graduation Award.}{}
+\cventry{2004 - 2010}{B.Sc. in Physics,}{Universidad de Salamanca,}{Spain.}{\newline{}Extraordinary Graduation Award.\newline{}National Award for Excellence in Academic Performance.}{}{}
+
+\section{Languages}
+\begin{itemize}
+\item \textbf{Spanish:}  mother tongue.
+\item \textbf{German:}  mother tongue.
+\item \textbf{English:} C2, Cambridge Proficiency exam.
+\item \textbf{French:}  B1
+\end{itemize}
+\end{document}

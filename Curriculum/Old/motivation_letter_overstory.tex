@@ -1,0 +1,79 @@
+
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% moderncv themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+% adjust the page margins
+\usepackage[scale=0.78]{geometry}
+\setlength{\hintscolumnwidth}{0.0cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+\usepackage{color}
+\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+
+\newcommand\ttbb{\ensuremath{t\bar{t}b\bar{b}}}
+\newcommand\ttbar{\ensuremath{t\bar{t}}}
+\newcommand\tttt{\ensuremath{t\bar{t}t\bar{t}}}
+\newcommand\ttH{\ensuremath{t\bar{t}H}}
+\newcommand\ttZ{\ensuremath{t\bar{t}Z}}
+\newcommand\ttW{\ensuremath{t\bar{t}W}}
+\newcommand\bbbar{\ensuremath{b\bar{b}}}
+\newcommand{\met}{\ensuremath{E_{{T}}^{{miss}}}}
+\newcommand{\pt}{\ensuremath{p_{T}}}
+
+\newif\ifAddReferences  %% References
+\newif\ifAddStatement  %% Statement of research interest
+\AddReferencestrue
+\AddStatementtrue
+
+\definecolor{moderncvblue}{rgb}{0.22,0.45,0.70}% light blue
+
+% personal data
+\name{Javier}{Montejo Berlingen}
+
+\usepackage{multibib}
+\newcites{article,confnote,proceedings}{{Articles},{Conference Notes},{Proceedings}}
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+\cvitem{}{
+}
+\vspace{0.8 cm}
+
+Dear Hiring Team,
+\newline
+
+I'm writing to apply for the Staff Product Manager position at Overstory. As both a researcher and a product manager, I have always loved exploring and solving complex problems. But having the opportunity to tackle such a destructive problem as wildfires really hits home, having grown up in Spain and seen them every year.
+\newline
+
+In my current role as AI Product Manager at Würth GmbH, I lead cross-functional teams to develop AI-driven solutions in e-business, procurement, and pricing. Notably, I have led the computer vision project line, where I successfully developed and deployed a visual search feature in the mobile application, significantly increasing the search-to-purchase ratio. Other ongoing projects involve 3D modelling based on single images and real-time product identification and interaction in augmented-reality displays.
+\newline
+
+Before Würth, I spent seven years at CERN, the last five as de facto product owner for the internal analysis tools and pipelines used across a 200+ person, 40-team research collaboration — prioritizing a shared roadmap, aligning infrastructure constraints against researcher needs, and shipping tools that a large, technically demanding user base depended on daily. I also developed the machine-learning methods used for combinatorial assignment problems in that data, published the corresponding research, and presented it at international conferences — so the "ML-adjacent" half of this role, reasoning about model architecture and trade-offs directly rather than at a distance, is territory I know from the inside, not just from managing it.
+\newline
+
+I also bring the technical depth to work as a genuine partner to engineering and data science, not just a requirements translator. My background in ML and my hands-on contributions to the products I have led mean I can engage credibly on model design, system architecture, and data strategy — while keeping the product vision sharp and the roadmap executable. I'd welcome the chance to bring that experience and drive to a mission I  care about personally.
+\newline
+
+I would welcome the opportunity to discuss the role and share more about the products behind these results. Please feel free to reach out at any time.
+\newline
+
+Best regards,
+\newline
+\newline
+\newline
+Javier Montejo Berlingen
+
+
+
+\end{document}
+
+
+%% end of file `template.tex'.

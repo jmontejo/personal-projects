@@ -1,0 +1,37 @@
+Data Scientist mit einem Ph.D. in Physik und B.Sc. in Informatik, mit zw\"olf Jahren Erfahrung in der Projektleitung bei Forschung Projekten mit $\sim$30 PB an Daten am CERN. Spezialisiert auf die Entwicklung neuer Machine-Learning-Modellen, um komplexe Probleme zu l\"osen. Ich verbinde ein tiefes mathematisches Verständnis der relevanten Algorithmen mit der Fähigkeit, komplexe Analysen in klarer und umsetzbarer Form zu kommunizieren.
+
+\section{Arbeitserfahrung}
+\cventry{2023 - today}{Forscher am IFAE, Barcelona,}{Spanien}{}{
+\newline{}Projektmanager f\"ur die Konzeption und Entwicklung von neue Machine-Learning-Techniken, die kombinatorischen Probleme um 20-mal schneller l\"osen können. Diese Techniken wurden seitdem von anderen Experimenten weitgehend übernommen.
+}{}
+\cventry{2017 - 2022}{CERN Staff Physiker,}{Schweiz}{}{
+\newline{}Leiter f\"ur \"uber 20 Forschung Projekte, die alle termingerecht fertig gestellt und auf internationalen Konferenzen präsentiert wurden.
+\newline{}Entwarf und definierte die Kriterien für die Online-Datenerfassung und entschied daher, welche Kollisionsereignisse in den nächsten 50 PB an Daten aufgezeichnet werden. Optimierte Verarbeitung und Filterung des Datenstroms für umfangreiche Anwendungen.
+\newline{}Koordinator von fünf internationalen Gruppen mit bis zu zwei hundert Mitgliedern, einschließlich inter-experimenteller Arbeitsgruppen. 
+}{}
+\cventry{2015 - 2017}{CERN Fellowship,}{Schweiz}{}{
+\newline{}Mitglied des Higgs-Teams der ATLAS-Kollaboration, der das Higgs-Boson-Teilchen entdeckte.
+\newline{}Verbesserte um 30\% die Detektorauflösung, indem Korrekturen für unberücksichtigte geometrische Effekte durch ein Regressionsmodell eingeführt wurden.
+}{}
+
+\section{Ausbildung}
+\cventry{2011 - 2015}{Ph.D. Physik,}{Universitat Aut\'onoma de Barcelona,}{Spanien.}{\newline{}
+Erhielt die ATLAS-, Springer- und Universit\"at-Diplomarbeitspreise.}{}
+\cventry{2010 - 2011}{M.Sc. Physik,}{Universitat Aut\'onoma de Barcelona,}{Spanien.}{}{}
+\cventry{2004 - 2010}{B.Eng. Informatik,}{Universidad de Salamanca,}{Spanien.}{\newline{}
+Jahrgangsbester.}{}
+\cventry{2004 - 2010}{B.Sc. Physik,}{Universidad de Salamanca,}{Spanien.}{\newline{}
+Jahrgangsbester.}{}
+
+\section{Fachkenntnisse}
+    \begin{multicols}{2}
+    \begin{itemize}
+        \item Umfangreiche Erfahrung im Projektmanagement mit Länderübergreifend und multikulturellen Teams
+        \item Python, C++, PyTorch, Keras, TensorFlow, Git, Linux shell und verteilte Datenverarbeitung.
+        \item Machine-Learning-Techniken zur Klassifizierung, Regression und Erkennung von Anomalien.
+        \item Effiziente Softwareentwicklung für Datenerfassung und -analyse.
+    \end{itemize}
+    \end{multicols}
+
+\section{Sprachkenntnisse}
+Spanisch (Muttersprache), Deutsch (Muttersprache), Englisch (fließend), Franz\"osisch (Grundkenntnisse)
