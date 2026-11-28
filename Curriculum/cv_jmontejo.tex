@@ -1,0 +1,105 @@
+% cv.tex -- build skeleton. Do not put content here.
+% Build with:  ./generateCV.sh [-c custom] [Version ...]   (sets \version and optionally \custom)
+\documentclass[11pt,a4paper,sans,colorlinks]{moderncv}   % moderncv*.cls/.sty are found in style/ via TEXINPUTS
+
+% layout/theme.tex -- moderncv theme selection
+\newif\ifshowphoto
+\showphototrue            % default: show the photo
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{blue}                               % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+
+\input{content/blocks}                % all text blocks
+\input{versions/\version}             % which blocks this version uses (defines \cvtitle, \profile, ...)
+\ifdefined\custom \input{custom/\custom}\fi   % optional per-application overrides (\renewcommand)
+
+% layout/preamble.tex -- packages, page geometry, hyperref, name and title
+\usepackage{eurosym}
+\usepackage{fontawesome}
+\usepackage{multicol}
+\usepackage{comment}
+
+\usepackage[scale=0.8, top=2.4cm, bottom=1.5cm]{geometry} 
+%\usepackage[scale=0.78, top=1.8cm, bottom=1.5cm]{geometry}
+
+\setlength{\hintscolumnwidth}{2.04cm}    %RESET BELOW            % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+%\newcommand{\coloredLink}[2]{\textcolor{blue}{\href{#1}{#2}}}
+\usepackage{tikzpagenodes}
+\graphicspath{{assets/}}              % photo lives in assets/
+\usepackage{amstext}
+
+\AtBeginDocument{\hypersetup{citecolor=black,linkcolor=black,urlcolor=black,anchorcolor = black}} %needs colorlinks in documentclass up there ^^
+\AtBeginDocument{\renewcommand\refname{~}}
+
+\name{Javier Montejo Berlingen}{}
+\title{\cvtitle} 
+%\social[linkedin]{john.doe}
+%\social[twitter]{jdoe}
+%\social[github]{jmontejo}
+%\social[linkedin]{jmontejo}
+%\phone{+49 1725302892}
+%\email{javier.montejo.berlingen@gmail.com}
+%\extrainfo{\faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin} }
+
+%\photo[100pt][0pt]{Javi_foto_curriculum_gimp_crop}
+\nopagenumbers{}
+
+\begin{document}
+% layout/body.tex -- page structure (what appears where)
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+
+\ifshowphoto
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north east)}]
+\node[anchor=north east,xshift=-2.1cm,yshift=-1.7cm]{\includegraphics[width=3.8cm]{Javi_foto_curriculum_gimp_crop}};
+\end{tikzpicture}
+
+\vspace*{-13mm}
+\emptysection{}
+\setlength{\hintscolumnwidth}{0cm} 
+\cvline{}{javier.montejo.berlingen@gmail.com}
+\cvline{}{+49 1725302892}
+\cvline{}{Spanish / German}
+%\cvline{}{\faGithub~\href{https://github.com/jmontejo}{github} , \faLinkedin~\href{https://www.linkedin.com/in/javier-montejo-berlingen-50a0ba133/}{linkedin}  }
+\setlength{\hintscolumnwidth}{2.04cm} 
+\else
+  % no photo: contact block in the top-right corner
+  \begin{tikzpicture}[remember picture,overlay,shift={(current page.north east)}]
+  \node[anchor=north east,xshift=-2.1cm,yshift=-2.6cm,inner sep=0pt,
+        align=right,text width=6.5cm]{\small
+    javier.montejo.berlingen@gmail.com\\
+    Nationality: Spanish / German\\
+    +49 1725302892};
+  \end{tikzpicture}
+
+  \vspace*{-18mm}      % pulls the profile up into the space the lines used to take
+
+\fi
+
+
+\vspace*{6mm}
+\profile 
+%~\headerRelocation
+
+\section{Work experience}
+
+\wurthTitle
+
+{\small \color{gray} \wurthDescription}
+\wurthBullets
+
+\vspace{0.4cm}
+\cernStaffTitle
+\cernStaffBullets
+
+\vspace{0.4cm}
+\cernFellowTitle
+\cernFellowBullets
+
+\section{Education}
+\education
+
+\section{Languages}
+\languages
+\end{document}
